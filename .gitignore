@@ -1,0 +1,27 @@
+# Betriebssystem
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+*.spec
+
+# Node / JS
+node_modules/
+
+# Lokale Konfiguration, Secrets & Geschäftsdaten (nie committen)
+.env
+.env.*
+!.env.example
+config.json
+Beispieldaten/
+Reports/
+*.xlsx
+*.csv
