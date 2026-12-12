@@ -47,13 +47,13 @@ Die Mail-Einstellungen stehen in [config.json](../../../config.json):
 Führe [check_products.py](../../../scripts/check_products.py) aus. Sowohl der Live-Abruf der Produktseiten als auch der Versand über Apple Mail (`osascript`) erfordern die Ausführung außerhalb der Sandbox:
 
 ```bash
-python3 /Users/carthum/Documents/Antigravity/Link-Checker/scripts/check_products.py "<PFAD_ZUR_MAIL>" --workers 6 --send-mail
+python3 scripts/check_products.py "<PFAD_ZUR_MAIL>" --workers 6 --send-mail
 ```
 
 Ohne Pfadangabe wird automatisch die neueste `.msg`/`.eml`-Datei im Projektordner geprüft:
 
 ```bash
-python3 /Users/carthum/Documents/Antigravity/Link-Checker/scripts/check_products.py --workers 6 --send-mail
+python3 scripts/check_products.py --workers 6 --send-mail
 ```
 
 Nützliche Optionen:
