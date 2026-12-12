@@ -1,0 +1,6 @@
+{
+  "recipient_email": "empfaenger@beispiel.de",
+  "sender_email": "absender@beispiel.de",
+  "send_mode": "send",
+  "reports_dir": "Reports"
+}

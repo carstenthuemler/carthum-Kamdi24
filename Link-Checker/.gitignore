@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Lokale Konfiguration & Daten
+config.json
+Beispieldaten/
+Reports/
