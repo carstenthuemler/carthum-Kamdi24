@@ -1,0 +1,5 @@
+# Rechnungsdaten und erzeugte Berichte nicht committen (Datenschutz)
+*.csv
+*.CSV
+*.xlsx
+.DS_Store

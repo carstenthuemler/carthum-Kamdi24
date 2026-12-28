@@ -1,0 +1,2422 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renate Rechnung – Emons Rechnungsprüfung (Kd.-Nr. 822992)</title>
+<style>
+  :root {
+    --navy: #1b365d;
+    --navy-light: #2b4c7e;
+    --accent: #0f766e;
+    --accent-hover: #0d5f59;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --border: #d9e1ec;
+    --text: #1e293b;
+    --muted: #64748b;
+    --err-bg: #fef2f2;
+    --err-border: #fca5a5;
+    --err-text: #991b1b;
+    --warn-bg: #fffbeb;
+    --warn-border: #fcd34d;
+    --warn-text: #92400e;
+    --info-bg: #f1f5f9;
+    --info-border: #cbd5e1;
+    --info-text: #334155;
+    --ok-bg: #ecfdf5;
+    --ok-border: #6ee7b7;
+    --ok-text: #065f46;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: #fff;
+    padding: 20px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  header .subtitle {
+    font-size: 0.85rem;
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+  .badge-stand {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  main {
+    max-width: 1360px;
+    margin: 22px auto;
+    padding: 0 20px 48px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  }
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    color: var(--navy);
+  }
+  .upload-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 860px) {
+    .upload-grid { grid-template-columns: 1fr; }
+  }
+  .dropzone {
+    border: 2px dashed #94a3b8;
+    border-radius: 10px;
+    padding: 26px 18px;
+    text-align: center;
+    background: #f8fafc;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--accent);
+    background: #f0fdfa;
+  }
+  .dropzone.secondary {
+    border-style: dashed;
+    border-color: #cbd5e1;
+    background: #fcfcfd;
+  }
+  .dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+  }
+  .dropzone-icon {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .dropzone-title {
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 0.96rem;
+  }
+  .dropzone-hint {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .file-list {
+    margin-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .file-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #e2e8f0;
+    color: var(--text);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+  .file-chip.ref {
+    background: #e0f2fe;
+    color: #0369a1;
+  }
+  .file-chip button {
+    border: none;
+    background: transparent;
+    color: #475569;
+    cursor: pointer;
+    font-weight: 700;
+    padding: 0 2px;
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+  .file-chip button:hover { color: #dc2626; }
+  .actions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .actions-left, .actions-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  button.btn {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.15s ease, transform 0.05s ease;
+  }
+  button.btn:active { transform: translateY(1px); }
+  button.btn-primary {
+    background: var(--navy);
+    color: #fff;
+  }
+  button.btn-primary:hover { background: var(--navy-light); }
+  button.btn-primary:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+  }
+  button.btn-excel {
+    background: var(--accent);
+    color: #fff;
+  }
+  button.btn-excel:hover { background: var(--accent-hover); }
+  button.btn-ghost {
+    background: #f1f5f9;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  button.btn-ghost:hover { background: #e2e8f0; }
+  label.checkbox-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    cursor: pointer;
+    user-select: none;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 16px;
+    border-left: 4px solid var(--navy);
+  }
+  .kpi.err { border-left-color: #dc2626; }
+  .kpi.warn { border-left-color: #d97706; }
+  .kpi.ok { border-left-color: #059669; }
+  .kpi.info { border-left-color: #0284c7; }
+  .kpi-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .kpi-val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 4px 0 2px;
+  }
+  .kpi-sub {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+    border: 1px solid;
+  }
+  .alert-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+  .alert-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+  .alert-err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: transparent;
+    border: none;
+    padding: 9px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+  }
+  .tab-btn.active {
+    color: var(--navy);
+    border-bottom-color: var(--navy);
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+  .filter-bar select, .filter-bar input {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    background: #fff;
+  }
+  .filter-bar input { min-width: 240px; }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-height: 560px;
+    overflow-y: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f1f5f9;
+    color: var(--navy);
+    font-weight: 700;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    white-space: nowrap;
+  }
+  td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.nowrap { white-space: nowrap; }
+  tr.row-FEHLER { background: #fff5f5; }
+  tr.row-WARNUNG { background: #fffdf0; }
+  tr.row-HINWEIS { background: #ffffff; }
+  tr:hover td { background: rgba(15, 118, 110, 0.06); }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .pill-FEHLER { background: #fee2e2; color: #991b1b; }
+  .pill-WARNUNG { background: #fef3c7; color: #92400e; }
+  .pill-HINWEIS { background: #e2e8f0; color: #334155; }
+  .summary-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.92rem;
+  }
+  .hidden { display: none !important; }
+  .privacy-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 24px;
+  }
+  .tariff-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Renate Rechnung – Emons Rechnungsprüfung</h1>
+    <div class="subtitle">Schindler + Hofmann GmbH &amp; Co. KG · Kundennummer 822992 · Autarke Offline-Prüfung</div>
+  </div>
+  <div class="badge-stand">Prüflogik Stand: 27.12.2026 · Tarife bis 31.01.2027 &amp; ab 01.02.2027</div>
+</header>
+
+<main>
+  <section class="card">
+    <h2>1. Emons-Rechnungslisten (CSV) hochladen</h2>
+    <div class="upload-grid">
+      <div>
+        <div class="dropzone" id="dzMain">
+          <input type="file" id="fileMain" multiple accept=".csv,.CSV,text/csv">
+          <span class="dropzone-icon">📄</span>
+          <div class="dropzone-title">Aktuelle Rechnungslisten hier ablegen oder klicken</div>
+          <div class="dropzone-hint">Eine oder mehrere CSV-Dateien (ISO-8859-1, Semikolon, 53 Spalten). Doppelt hochgeladene Listen werden automatisch erkannt.</div>
+        </div>
+        <div class="file-list" id="listMain"></div>
+      </div>
+      <div>
+        <div class="dropzone secondary" id="dzRef">
+          <input type="file" id="fileRef" multiple accept=".csv,.CSV,text/csv">
+          <span class="dropzone-icon">🗂️</span>
+          <div class="dropzone-title">Optional: Frühere Listen</div>
+          <div class="dropzone-hint">Nur für den dateiübergreifenden Dublettenabgleich (R11) &amp; Retouren-Quervergleich (R41).</div>
+        </div>
+        <div class="file-list" id="listRef"></div>
+      </div>
+    </div>
+
+    <div class="actions-bar">
+      <div class="actions-left">
+        <button class="btn btn-primary" id="btnRun" disabled>▶ Prüfung starten</button>
+        <button class="btn btn-excel hidden" id="btnDownload">⬇ Excel-Prüfbericht herunterladen (.xlsx)</button>
+        <button class="btn btn-ghost" id="btnReset">Zurücksetzen</button>
+      </div>
+      <div class="actions-right">
+        <label class="checkbox-inline">
+          <input type="checkbox" id="chkAutoDownload" checked>
+          Excel-Bericht nach Prüfung automatisch herunterladen
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultsArea" class="hidden">
+    <div id="fazitBox" class="summary-box"></div>
+    <div id="clusterAlert" class="alert alert-warn hidden"></div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <section class="card">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="befunde">Befunde (<span id="cntBefunde">0</span>)</button>
+        <button class="tab-btn" data-tab="hinweise">Hinweise (<span id="cntHinweise">0</span>)</button>
+        <button class="tab-btn" data-tab="tarife">Hinterlegte Tarife &amp; Regeln</button>
+      </div>
+
+      <div id="tab-befunde">
+        <div class="filter-bar">
+          <select id="fltPrio">
+            <option value="">Alle Prioritäten</option>
+            <option value="0">Strukturfehler (R01–R04)</option>
+            <option value="1">Priorität 1 – Retouren</option>
+            <option value="2">Priorität 2 – Dubletten</option>
+            <option value="3">Priorität 3 – Konditionen</option>
+          </select>
+          <select id="fltSev">
+            <option value="">Alle Schweregrade</option>
+            <option value="FEHLER">Nur FEHLER</option>
+            <option value="WARNUNG">Nur WARNUNG</option>
+          </select>
+          <select id="fltRule"><option value="">Alle Regeln</option></select>
+          <input type="search" id="fltSearch" placeholder="Suche nach Belegnr, Referenz, Klartext …">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Priorität</th>
+                <th>Schweregrad</th>
+                <th>Regel</th>
+                <th>Liste</th>
+                <th>BELEGNR</th>
+                <th>AUFTRAGSNR</th>
+                <th>REFERENZ</th>
+                <th>Richtung</th>
+                <th>Land</th>
+                <th>Produkt</th>
+                <th class="num">Soll €</th>
+                <th class="num">Ist €</th>
+                <th class="num">Diff €</th>
+                <th>Klartext</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyBefunde"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-hinweise" class="hidden">
+        <div class="filter-bar">
+          <select id="fltHintRule"><option value="">Alle Hinweis-Regeln</option></select>
+          <input type="search" id="fltHintSearch" placeholder="Suche in Hinweisen …">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Priorität</th>
+                <th>Schweregrad</th>
+                <th>Regel</th>
+                <th>Liste</th>
+                <th>BELEGNR</th>
+                <th>AUFTRAGSNR</th>
+                <th>REFERENZ</th>
+                <th>Richtung</th>
+                <th>Land</th>
+                <th>Produkt</th>
+                <th class="num">Soll €</th>
+                <th class="num">Ist €</th>
+                <th class="num">Diff €</th>
+                <th>Klartext</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyHinweise"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-tarife" class="hidden">
+        <div class="tariff-grid" id="tariffOverview"></div>
+      </div>
+    </section>
+  </section>
+
+  <div class="privacy-note">
+    100 % lokale Verarbeitung im Browser · Es werden keine Rechnungsdaten an externe Server übertragen · Stand Prüflogik: 27.12.2026
+  </div>
+</main>
+
+<script>
+"use strict";
+
+/* ============================================================================
+   1. VERBINDLICHE TARIF- UND PRÜFDATEN (Stand: 27.12.2026)
+   Quellen:
+   - Emons_Prueflogik_2027.md
+   - Emons_Rechnungsliste_Syntax.md
+   - Emons_Tarif_822992_Pruefgrundlage.md (bis 31.01.2027)
+   - Emons_Tarif_822992_Pruefgrundlage_2027.md (ab 01.02.2027)
+   ============================================================================ */
+
+const LOGIC_VERSION = "27.12.2026";
+const TOLERANCE = 0.010001;
+const TARIFF_2027_START = "2027-02-01";
+const TRG_START_DATE = "2026-10-01";
+
+const EXPECTED_COLUMNS = [
+  "BELEGNR","BELEGDATUM","AUFTRAGSNR","AUFTRAGSDATUM","PROJEKTNUMMER",
+  "VERSENDER","VERS_LKZ","VERS_PLZ","VERS_ORT","EMPFAENGER",
+  "EMPF_LKZ","EMPF_PLZ","EMPF_ORT","ENTFERNUNG","MARKIERUNG",
+  "REFERENZ","REFERENZ_2","PRODUKT","FRANKATUR","ANZAHL",
+  "AUSLASTUNG","INHALT","GEWICHT_WIRK","GEWICHT_FPFL","FRACHT",
+  "HAUSFRACHT","TERMINPRODUKT","DIESELZUSCHLAG","TAUSCHGEBÜHR","GEFAHRGUTZUSCHLAG",
+  "NACHNAHME","LANGGUT","COMPLIANCE","AVISGEBÜHR","UMSCHLAG",
+  "UMVERFUEGUNG","ADMINISTRATION","VERSICHERUNG","2.ZUSTELLUNG","ZUS.ZUSTELLUNG",
+  "VERG.ANFAHRT","EIN-AUSLAGERUNG","HAUPTLAUF","FRACHTZUSCHLAG","INSELZUSCHLAG",
+  "PRIVATKUNDENZUSCHLAG","SONDERFAHRT","SONDERLEISTUNG_HANDLING","WAEHRUNGSFLOATER","ZOLL",
+  "EUST","MAUT","NETTOBETRAG"
+];
+
+const COST_COL_START = 24; // 0-indexed FRACHT (Spalte 25)
+const COST_COL_END = 51;   // 0-indexed MAUT (Spalte 52)
+
+const TARIFF_COUNTRIES = ["D","B","DK","F","GB","L","NL","I","A","PL","S","CH","E","CZ"];
+
+const TARIFFS = {
+  old: {
+    name: "Tarif bis 31.01.2027",
+    national: {
+      HP: 36.40,
+      KP_270: 43.90,
+      KP_500: 50.00,
+      CL: 55.40,
+      EW: 100.00,
+      ST: 22.80
+    },
+    insel: 225.00,
+    solarExtras: [13.50, 5.10, 37.40],
+    international: {
+      B:  { ST: 39.80, HP: 55.00, KP_300: 100.00, KP_500: 115.00, CL: 145.00, EW: 190.00 },
+      DK: { ST: 41.00, HP: 57.00, KP_300: 120.00, KP_500: 140.00, CL: 160.00, EW: 205.00 },
+      F:  { ST: 53.00, HP: 90.00, KP_300: 150.00, KP_500: 160.00, CL: 220.00, EW: 295.00 },
+      GB: { ST: 69.00, HP: 125.00, KP_300: 230.00, KP_500: 245.00, CL: 325.00, EW: 345.00 },
+      L:  { ST: 42.00, HP: 55.00, KP_300: 85.00,  KP_500: 93.00,  CL: 110.00, EW: 150.00 },
+      NL: { ST: 39.80, HP: 55.00, KP_300: 80.00,  KP_500: 88.00,  CL: 105.00, EW: 140.00 },
+      I:  { ST: 53.00, HP: 95.00, KP_300: 160.00, KP_500: 170.00, CL: 230.00, EW: 305.00 },
+      A:  { ST: 39.00, HP: 49.00, KP_300: 80.00,  KP_500: 100.00, CL: 130.00, EW: 175.00 },
+      PL: { ST: 36.00, HP: 55.00, KP_300: 70.00,  KP_500: 80.00,  CL: 85.00,  EW: 125.00 },
+      S:  { ST: 65.00, HP: 75.00, KP_300: 190.00, KP_500: 235.00, CL: 315.00, EW: 315.00 },
+      CH: { ST: 69.00, HP: 98.00, KP_300: 160.00, KP_500: 170.00, CL: 240.00, EW: 305.00 },
+      E:  { ST: 69.00, HP: 110.00, KP_300: 210.00, KP_500: 220.00, CL: 345.00, EW: 345.00 },
+      CZ: { ST: 39.80, HP: 50.00, KP_300: 95.00,  KP_500: 128.00, CL: 160.00, EW: 160.00 }
+    }
+  },
+  t2027: {
+    name: "Tarif ab 01.02.2027",
+    national: {
+      HP: 37.70,
+      KP_270: 45.50,
+      KP_500: 51.80,
+      CL: 57.30,
+      EW: 103.50,
+      ST: 23.60
+    },
+    insel: 233.00,
+    solarExtras: [14.00, 5.10, 38.70],
+    international: {
+      B:  { ST: 41.50, HP: 57.00, KP_300: 103.00, KP_500: 119.00, CL: 150.00, EW: 197.00 },
+      DK: { ST: 42.50, HP: 59.00, KP_300: 124.00, KP_500: 145.00, CL: 166.00, EW: 212.00 },
+      F:  { ST: 55.00, HP: 93.00, KP_300: 155.00, KP_500: 166.00, CL: 228.00, EW: 305.00 },
+      GB: { ST: 71.00, HP: 130.00, KP_300: 238.00, KP_500: 253.00, CL: 336.00, EW: 357.00 },
+      L:  { ST: 43.50, HP: 57.00, KP_300: 88.00,  KP_500: 96.00,  CL: 114.00, EW: 155.00 },
+      NL: { ST: 41.50, HP: 57.00, KP_300: 83.00,  KP_500: 91.00,  CL: 109.00, EW: 145.00 },
+      I:  { ST: 55.00, HP: 98.00, KP_300: 166.00, KP_500: 176.00, CL: 238.00, EW: 316.00 },
+      A:  { ST: 40.50, HP: 51.00, KP_300: 83.00,  KP_500: 103.00, CL: 135.00, EW: 181.00 },
+      PL: { ST: 37.50, HP: 57.00, KP_300: 72.50,  KP_500: 83.00,  CL: 88.00,  EW: 130.00 },
+      S:  { ST: 68.00, HP: 78.00, KP_300: 197.00, KP_500: 243.00, CL: 326.00, EW: 326.00 },
+      CH: { ST: 71.00, HP: 101.00, KP_300: 166.00, KP_500: 176.00, CL: 248.00, EW: 316.00 },
+      E:  { ST: 71.00, HP: 114.00, KP_300: 217.00, KP_500: 228.00, CL: 357.00, EW: 357.00 },
+      CZ: { ST: 41.00, HP: 52.00, KP_300: 98.00,  KP_500: 133.00, CL: 166.00, EW: 166.00 }
+    }
+  }
+};
+
+// Stufe 1: Stichworte (Reihenfolge: spezifische Produkte zuerst)
+const KEYWORDS_STAGE1 = [
+  { type: "platte",       label: "Platte",        words: ["glasplatte","glasbodenpla","bodenplatte","sicherheitsglas","stahlplatte","funkenschutz","flachdachst"] },
+  { type: "einzelkarton", label: "Einzelkarton",  words: ["einzelkarton"] },
+  { type: "solar",        label: "Solarthermie",  words: ["solar","thermie","kollektor","modul","solarfl","flachk","röhren","roehren","vaku"] },
+  { type: "puffer",       label: "Pufferspeicher",words: ["puffer","speicher","hygi"] },
+  { type: "grill",        label: "Grill",         words: ["grill","bbq","pelletgrill","gasgrill","smoque","spirit"] },
+  { type: "kamin",        label: "Kamin/Ofen",    words: ["kamin","ofen","einsatz","herd","kaminofen","holzvergaser","beistellherd"] }
+];
+
+// Stufe 2: Markennamen
+const BRANDS_STAGE2 = [
+  { type: "kamin", label: "Kamin/Ofen", words: [
+    "justus","oranier","wamsler","nordica","termatech","austroflamm","spartherm","haas","sohn",
+    "extraflame","aquaflam","lotus","varde","dovre","raik","westminster","schmitzker","keramott",
+    "fireplace","wpo","rh-","olsberg","aduro"
+  ]},
+  { type: "grill", label: "Grill", words: [
+    "weber","traeger","enders","outdoorchef","grandhall","ofyr","bastard","alfa","everdure",
+    "fire magic","don marco","thüros","thueros"
+  ]}
+];
+
+/* ============================================================================
+   2. HILFSFUNKTIONEN (PARSING, DATUM, SUBSET-SUM, FORMATIERUNG)
+   ============================================================================ */
+
+function round2(v) {
+  return Math.round((v + Number.EPSILON) * 100) / 100;
+}
+
+function toCents(v) {
+  return Math.round(v * 100);
+}
+
+function eqAmt(a, b) {
+  return Math.abs(a - b) <= TOLERANCE;
+}
+
+function fmtEur(v) {
+  if (v === null || v === undefined || Number.isNaN(v)) return "";
+  return v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+}
+
+function fmtNum(v) {
+  if (v === null || v === undefined || Number.isNaN(v)) return "";
+  return v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function parseGermanNumber(raw) {
+  if (raw === null || raw === undefined) return { ok: true, val: 0, empty: true };
+  const s = String(raw).trim();
+  if (s === "") return { ok: true, val: 0, empty: true };
+  const norm = s.replace(",", ".");
+  if (!/^-?\d+(\.\d+)?$/.test(norm)) return { ok: false, val: NaN, empty: false };
+  return { ok: true, val: parseFloat(norm), empty: false };
+}
+
+function parseVolumeCbm(raw) {
+  if (!raw) return null;
+  const s = String(raw).trim().replace(/CBM/i, "").trim().replace(",", ".");
+  if (!s) return null;
+  const v = parseFloat(s);
+  return Number.isNaN(v) ? null : v;
+}
+
+function parseDateDE(raw) {
+  const s = String(raw || "").trim();
+  const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s);
+  if (!m) return null;
+  const d = parseInt(m[1], 10), mo = parseInt(m[2], 10), y = parseInt(m[3], 10);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return `${m[3]}-${m[2]}-${m[1]}`;
+}
+
+function parseDateISO(raw) {
+  const s = String(raw || "").trim();
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) return null;
+  const y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return s;
+}
+
+function isSchindlerHofmann(name) {
+  const norm = String(name || "").toLowerCase().replace(/\s+/g, " ").trim();
+  return norm === "schindler + hofmann gmbh & co.kg" ||
+         norm === "schindler + hofmann gmbh & co. kg" ||
+         norm.startsWith("schindler + hofmann");
+}
+
+function fnv1aHash(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0).toString(16);
+}
+
+// Prüft, ob target (in Euro) als Summe aus 1..maxCount Elementen aus rates[] (mit Wiederholung) darstellbar ist
+function canSumWithRepetition(targetEur, ratesEur, maxCount) {
+  const target = toCents(targetEur);
+  if (target < 0 || maxCount <= 0) return false;
+  const rates = [...new Set(ratesEur.filter(r => r > 0).map(toCents))].sort((a, b) => b - a);
+  if (rates.length === 0) return false;
+
+  const memo = new Map();
+  function dfs(rem, countLeft, startIdx) {
+    if (Math.abs(rem) <= 1) return true; // ±0,01 € Toleranz
+    if (rem < -1 || countLeft === 0) return false;
+    const key = `${rem}|${countLeft}|${startIdx}`;
+    if (memo.has(key)) return memo.get(key);
+    for (let i = startIdx; i < rates.length; i++) {
+      if (rates[i] <= rem + 1) {
+        if (dfs(rem - rates[i], countLeft - 1, i)) {
+          memo.set(key, true);
+          return true;
+        }
+      }
+    }
+    memo.set(key, false);
+    return false;
+  }
+  return dfs(target, Math.min(maxCount, 25), 0);
+}
+
+// Prüft, ob target als Teilmenge von items[] (jedes Element höchstens einmal) darstellbar ist
+function canSubsetSumOnce(targetEur, itemsEur) {
+  const target = toCents(targetEur);
+  if (Math.abs(target) <= 1) return true;
+  if (target < 0) return false;
+  const items = itemsEur.filter(x => x > 0).map(toCents);
+  const n = items.length;
+  function dfs(idx, rem) {
+    if (Math.abs(rem) <= 1) return true;
+    if (rem < -1 || idx >= n) return false;
+    if (dfs(idx + 1, rem - items[idx])) return true;
+    return dfs(idx + 1, rem);
+  }
+  return dfs(0, target);
+}
+
+// Prüft, ob target als ganzzahliges Vielfaches von unit (1..maxMult) darstellbar ist
+function isPositiveMultiple(targetEur, unitEur, maxMult = 50) {
+  if (unitEur <= 0 || targetEur <= 0) return false;
+  const k = Math.round(targetEur / unitEur);
+  return k >= 1 && k <= maxMult && Math.abs(targetEur - k * unitEur) <= TOLERANCE;
+}
+
+/* ============================================================================
+   3. TARIF- UND PRODUKTLOGIK
+   ============================================================================ */
+
+function getTariffByDate(isoDate) {
+  if (!isoDate || isoDate < TARIFF_2027_START) return { key: "old", data: TARIFFS.old };
+  return { key: "t2027", data: TARIFFS.t2027 };
+}
+
+function getCountryRates(tariffData, land) {
+  if (land === "D") return tariffData.national;
+  return tariffData.international[land] || null;
+}
+
+function classifyProduct(inhalt) {
+  const text = String(inhalt || "").toLowerCase();
+  if (!text.trim()) return { type: null, label: "nicht bestimmbar" };
+
+  for (const entry of KEYWORDS_STAGE1) {
+    for (const w of entry.words) {
+      if (text.includes(w)) return { type: entry.type, label: entry.label };
+    }
+  }
+  for (const entry of BRANDS_STAGE2) {
+    for (const w of entry.words) {
+      if (text.includes(w)) return { type: entry.type, label: entry.label };
+    }
+  }
+  return { type: null, label: "nicht bestimmbar" };
+}
+
+function computeSollFreight(productType, land, anzahl, gewichtFpfl, tariffData) {
+  const rates = getCountryRates(tariffData, land);
+  if (!rates || !productType) return null;
+  const qty = Math.max(1, anzahl);
+  const wPerColli = gewichtFpfl / qty;
+  if (wPerColli > 500) return { overWeight: true, wPerColli };
+
+  const isNat = land === "D";
+  const kpLimit = isNat ? 270 : 300;
+  const kpLowKey = isNat ? "KP_270" : "KP_300";
+
+  if (productType === "platte") {
+    return { code: "ST", unit: rates.ST, soll: rates.ST, isUpperBound: false, isPlate: true };
+  }
+  if (productType === "einzelkarton") {
+    if (!isNat) return null; // international nicht definiert
+    return { code: "ST", unit: rates.ST, soll: round2(qty * rates.ST), isUpperBound: false };
+  }
+  if (productType === "solar") {
+    return { code: "EW", unit: rates.EW, soll: round2(qty * rates.EW), isUpperBound: true };
+  }
+  if (productType === "puffer") {
+    return { code: "CL", unit: rates.CL, soll: round2(qty * rates.CL), isUpperBound: false };
+  }
+  if (productType === "grill") {
+    if (wPerColli <= 60) {
+      return { code: "HP", unit: rates.HP, soll: round2(qty * rates.HP), isUpperBound: false, grillSmall: true, kpUnit: rates[kpLowKey] };
+    } else {
+      const code = wPerColli <= kpLimit ? "KP" : "KP (271-500kg)";
+      const unit = wPerColli <= kpLimit ? rates[kpLowKey] : rates.KP_500;
+      return { code, unit, soll: round2(qty * unit), isUpperBound: false };
+    }
+  }
+  if (productType === "kamin") {
+    const code = wPerColli <= kpLimit ? "KP" : (isNat ? "KP (271-500kg)" : "KP (301-500kg)");
+    const unit = wPerColli <= kpLimit ? rates[kpLowKey] : rates.KP_500;
+    return { code, unit, soll: round2(qty * unit), isUpperBound: false };
+  }
+  return null;
+}
+
+function getAllRateValues(rates, includeEW) {
+  const vals = [rates.ST, rates.HP, rates.KP_270 || rates.KP_300, rates.KP_500, rates.CL];
+  if (includeEW) vals.push(rates.EW);
+  return vals.filter(v => typeof v === "number" && v > 0);
+}
+
+function identifyBilledRateCode(fracht, anzahl, rates, land) {
+  const qty = Math.max(1, anzahl);
+  const isNat = land === "D";
+  const entries = [
+    ["EW", rates.EW],
+    ["CL", rates.CL],
+    [isNat ? "KP (271–500 kg)" : "KP (301–500 kg)", rates.KP_500],
+    [isNat ? "KP (bis 270 kg)" : "KP (bis 300 kg)", isNat ? rates.KP_270 : rates.KP_300],
+    ["HP", rates.HP],
+    ["ST", rates.ST]
+  ];
+  for (const [code, unit] of entries) {
+    if (eqAmt(fracht, qty * unit)) return code;
+    if (qty > 1 && eqAmt(fracht, unit)) return code;
+  }
+  return null;
+}
+
+/* ============================================================================
+   4. PRÜF-ENGINE (PIPELINE GEMÄSS EMONS_PRUEFLOGIK_2027.MD)
+   ============================================================================ */
+
+function runAudit(mainFileObjs, refFileObjs) {
+  const findings = []; // { prio, sev, rule, liste, belegnr, auftragsnr, referenz, richtung, land, produkt, soll, ist, diff, klartext, meta }
+
+  function addFinding(f) {
+    findings.push({
+      prio: f.prio,
+      sev: f.sev,
+      rule: f.rule,
+      liste: f.liste || "",
+      belegnr: f.belegnr || "",
+      auftragsnr: f.auftragsnr || "",
+      referenz: f.referenz || "",
+      richtung: f.richtung || "",
+      land: f.land || "",
+      produkt: f.produkt || "",
+      soll: f.soll !== undefined ? f.soll : null,
+      ist: f.ist !== undefined ? f.ist : null,
+      diff: f.diff !== undefined ? f.diff : null,
+      klartext: f.klartext || "",
+      meta: f.meta || {}
+    });
+  }
+
+  // Schritt 1: Einlesen & Strukturprüfung (R01–R04), Dubletten-Dateien erkennen (R69)
+  const seenHashes = new Map();
+  const parsedMainRows = [];
+  const parsedRefRows = [];
+  const processedMainFiles = [];
+  let totalRawDataLines = 0;
+
+  function ingestFiles(fileObjs, isRef) {
+    for (const fo of fileObjs) {
+      const hash = fnv1aHash(fo.text);
+      if (seenHashes.has(hash)) {
+        if (!isRef) {
+          addFinding({
+            prio: 9, sev: "HINWEIS", rule: "R69", liste: fo.name,
+            klartext: `Datei ist inhaltsgleich mit bereits geladener Liste „${seenHashes.get(hash)}“ und wurde nur einmal gezählt.`
+          });
+        }
+        continue;
+      }
+      seenHashes.set(hash, fo.name);
+      if (!isRef) processedMainFiles.push(fo.name);
+
+      const rawLines = fo.text.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+      // Entferne leere Schlusszeilen
+      while (rawLines.length > 0 && rawLines[rawLines.length - 1].trim() === "") rawLines.pop();
+
+      if (rawLines.length < 1) {
+        if (!isRef) {
+          addFinding({
+            prio: 0, sev: "FEHLER", rule: "R01", liste: fo.name,
+            klartext: "Datei ist leer (keine Kopfzeile vorhanden)."
+          });
+        }
+        continue;
+      }
+
+      const headerCols = rawLines[0].split(";").map(c => c.trim());
+      if (headerCols.length !== 53 || headerCols[0] !== "BELEGNR" || headerCols[52] !== "NETTOBETRAG") {
+        if (!isRef) {
+          addFinding({
+            prio: 0, sev: "FEHLER", rule: "R01", liste: fo.name,
+            klartext: `Ungültiges Dateiformat: Erwartet 53 Spalten (Semikolon-getrennt, BELEGNR…NETTOBETRAG), gefunden ${headerCols.length} Spalten. Datei nicht verarbeitbar.`
+          });
+        }
+        continue;
+      }
+
+      for (let i = 1; i < rawLines.length; i++) {
+        const line = rawLines[i];
+        if (!line.trim()) continue;
+        if (!isRef) totalRawDataLines++;
+        const cols = line.split(";");
+        if (cols.length !== 53) {
+          if (!isRef) {
+            addFinding({
+              prio: 0, sev: "FEHLER", rule: "R02", liste: fo.name,
+              belegnr: (cols[0] || "").trim(),
+              klartext: `Zeile ${i + 1}: Erwartet 53 Felder, gefunden ${cols.length} Felder. Zeile übersprungen.`
+            });
+          }
+          continue;
+        }
+
+        const row = {
+          liste: fo.name,
+          lineNo: i + 1,
+          isRef,
+          raw: cols,
+          BELEGNR: cols[0].trim(),
+          BELEGDATUM: cols[1].trim(),
+          AUFTRAGSNR: cols[2].trim(),
+          AUFTRAGSDATUM: cols[3].trim(),
+          PROJEKTNUMMER: cols[4].trim(),
+          VERSENDER: cols[5].trim(),
+          VERS_LKZ: cols[6].trim().toUpperCase(),
+          VERS_PLZ: cols[7].trim(),
+          VERS_ORT: cols[8].trim(),
+          EMPFAENGER: cols[9].trim(),
+          EMPF_LKZ: cols[10].trim().toUpperCase(),
+          EMPF_PLZ: cols[11].trim(),
+          EMPF_ORT: cols[12].trim(),
+          ENTFERNUNG_RAW: cols[13].trim(),
+          MARKIERUNG: cols[14].trim(),
+          REFERENZ: cols[15].trim(),
+          REFERENZ_2: cols[16].trim(),
+          PRODUKT: cols[17].trim(),
+          FRANKATUR: cols[18].trim(),
+          ANZAHL_RAW: cols[19].trim(),
+          AUSLASTUNG_RAW: cols[20].trim(),
+          INHALT: cols[21].trim(),
+          GEWICHT_WIRK_RAW: cols[22].trim(),
+          GEWICHT_FPFL_RAW: cols[23].trim()
+        };
+
+        // Pflichtfelder R03
+        const missingReq = [];
+        if (!row.BELEGNR) missingReq.push("BELEGNR");
+        if (!row.BELEGDATUM) missingReq.push("BELEGDATUM");
+        if (!row.VERSENDER) missingReq.push("VERSENDER");
+        if (!row.EMPFAENGER) missingReq.push("EMPFAENGER");
+        if (cols[24].trim() === "") missingReq.push("FRACHT");
+        if (cols[52].trim() === "") missingReq.push("NETTOBETRAG");
+        if (missingReq.length > 0 && !isRef) {
+          addFinding({
+            prio: 0, sev: "FEHLER", rule: "R03", liste: row.liste,
+            belegnr: row.BELEGNR, auftragsnr: row.AUFTRAGSNR, referenz: row.REFERENZ,
+            klartext: `Zeile ${row.lineNo}: Pflichtfeld(er) leer: ${missingReq.join(", ")}.`
+          });
+        }
+
+        // Datumsformate R04
+        row.belegDateISO = parseDateDE(row.BELEGDATUM);
+        row.auftragDateISO = parseDateISO(row.AUFTRAGSDATUM);
+        if (!isRef) {
+          if (row.BELEGDATUM && !row.belegDateISO) {
+            addFinding({
+              prio: 0, sev: "WARNUNG", rule: "R04", liste: row.liste,
+              belegnr: row.BELEGNR, auftragsnr: row.AUFTRAGSNR, referenz: row.REFERENZ,
+              klartext: `Ungültiges BELEGDATUM „${row.BELEGDATUM}“ (erwartet TT.MM.JJJJ).`
+            });
+          }
+          if (row.AUFTRAGSDATUM && !row.auftragDateISO) {
+            addFinding({
+              prio: 0, sev: "WARNUNG", rule: "R04", liste: row.liste,
+              belegnr: row.BELEGNR, auftragsnr: row.AUFTRAGSNR, referenz: row.REFERENZ,
+              klartext: `Ungültiges AUFTRAGSDATUM „${row.AUFTRAGSDATUM}“ (erwartet JJJJ-MM-TT).`
+            });
+          }
+        }
+
+        // Maßgebliches Datum & Tarifauswahl (1.4)
+        row.refDateISO = row.auftragDateISO || row.belegDateISO || "";
+        const tf = getTariffByDate(row.refDateISO);
+        row.tariffKey = tf.key;
+        row.tariff = tf.data;
+
+        // Kosten & numerische Felder
+        row.costs = {};
+        let costSum = 0;
+        let hasNegative = false;
+        for (let c = COST_COL_START; c <= COST_COL_END; c++) {
+          const p = parseGermanNumber(cols[c]);
+          const val = p.ok ? p.val : 0;
+          row.costs[EXPECTED_COLUMNS[c]] = val;
+          costSum += val;
+          if (val < -TOLERANCE) hasNegative = true;
+        }
+        const pNetto = parseGermanNumber(cols[52]);
+        row.NETTOBETRAG = pNetto.ok ? pNetto.val : 0;
+        if (row.NETTOBETRAG < -TOLERANCE) hasNegative = true;
+        row.costSum = round2(costSum);
+        row.hasNegative = hasNegative;
+        row.FRACHT = row.costs.FRACHT;
+
+        const pAnz = parseGermanNumber(row.ANZAHL_RAW);
+        row.ANZAHL = pAnz.ok ? pAnz.val : NaN;
+        row.AUSLASTUNG = parseVolumeCbm(row.AUSLASTUNG_RAW);
+        const pGw = parseGermanNumber(row.GEWICHT_WIRK_RAW);
+        row.GEWICHT_WIRK = pGw.ok ? pGw.val : 0;
+        const pGf = parseGermanNumber(row.GEWICHT_FPFL_RAW);
+        row.GEWICHT_FPFL = pGf.ok ? pGf.val : 0;
+        const pEntf = parseGermanNumber(row.ENTFERNUNG_RAW);
+        row.ENTFERNUNG = pEntf.ok && !pEntf.empty ? pEntf.val : NaN;
+
+        // Gutschriftenerkennung (Abschnitt 5: BELEGNR ab 239… ohne führende Null)
+        row.isCreditNote = /^239/.test(row.BELEGNR);
+
+        // Richtung & Land (6.1)
+        if (isSchindlerHofmann(row.VERSENDER)) {
+          row.richtung = "Ausgang";
+          row.land = row.EMPF_LKZ;
+        } else {
+          row.richtung = "Retoure";
+          row.land = row.VERS_LKZ;
+        }
+
+        // Produktklassifikation (6.3)
+        const prod = classifyProduct(row.INHALT);
+        row.productType = prod.type;
+        row.productLabel = prod.label;
+
+        if (isRef) parsedRefRows.push(row);
+        else parsedMainRows.push(row);
+      }
+    }
+  }
+
+  ingestFiles(mainFileObjs, false);
+  ingestFiles(refFileObjs, true);
+
+  const allRows = [...parsedMainRows, ...parsedRefRows];
+  const mainShipments = parsedMainRows.filter(r => !r.isCreditNote);
+  const mainCreditNotes = parsedMainRows.filter(r => r.isCreditNote);
+
+  // Indizes für R41 (Ausgänge aus aktuellen + früheren Listen)
+  const allOutgoing = allRows.filter(r => !r.isCreditNote && r.richtung === "Ausgang");
+  const outByRef = new Map();
+  const outByAuftrag = new Map();
+  const outByBeleg = new Map();
+  const outByRef2 = new Map();
+  for (const r of allOutgoing) {
+    if (r.REFERENZ) {
+      const k = r.REFERENZ.replace(/^#/, "").toLowerCase();
+      if (!outByRef.has(k)) outByRef.set(k, []);
+      outByRef.get(k).push(r);
+    }
+    if (r.AUFTRAGSNR) {
+      if (!outByAuftrag.has(r.AUFTRAGSNR)) outByAuftrag.set(r.AUFTRAGSNR, []);
+      outByAuftrag.get(r.AUFTRAGSNR).push(r);
+    }
+    if (r.BELEGNR) {
+      if (!outByBeleg.has(r.BELEGNR)) outByBeleg.set(r.BELEGNR, []);
+      outByBeleg.get(r.BELEGNR).push(r);
+    }
+    if (r.REFERENZ_2) {
+      const k2 = r.REFERENZ_2.toLowerCase();
+      if (!outByRef2.has(k2)) outByRef2.set(k2, []);
+      outByRef2.get(k2).push(r);
+    }
+  }
+
+  function findMatchingOutgoingR41(retRow) {
+    // 1. Expliziter Verweis in INHALT (z.B. "retoure zu 1332363")
+    const m = /retoure\s*(?:zu|nr\.?|auftr\.?|ref\.?|#)?\s*#?([a-z0-9_-]{5,})/i.exec(retRow.INHALT);
+    if (m) {
+      const token = m[1].toLowerCase();
+      const cand = outByRef.get(token) || outByAuftrag.get(m[1]) || outByBeleg.get(m[1]);
+      if (cand && cand.length === 1) return { out: cand[0], via: `INHALT-Verweis („${m[1]}“)` };
+    }
+    // 2. Eindeutig passende REFERENZ_2
+    if (retRow.REFERENZ_2) {
+      const cand2 = outByRef2.get(retRow.REFERENZ_2.toLowerCase());
+      if (cand2 && cand2.length === 1) {
+        return { out: cand2[0], via: `REFERENZ_2 („${retRow.REFERENZ_2}“)` };
+      }
+    }
+    return null;
+  }
+
+  function convertOutgoingFreightToReturnTariff(outRow, retRow) {
+    const outQty = Math.max(1, Number.isFinite(outRow.ANZAHL) ? outRow.ANZAHL : 1);
+    const retQty = Math.max(1, Number.isFinite(retRow.ANZAHL) ? retRow.ANZAHL : 1);
+    let unitOut = outRow.FRACHT / outQty;
+
+    if (outRow.tariffKey !== retRow.tariffKey) {
+      const oldRates = getCountryRates(outRow.tariff, retRow.land);
+      const newRates = getCountryRates(retRow.tariff, retRow.land);
+      if (oldRates && newRates) {
+        for (const k of Object.keys(oldRates)) {
+          if (eqAmt(unitOut, oldRates[k]) && typeof newRates[k] === "number") {
+            unitOut = newRates[k];
+            break;
+          }
+        }
+      }
+    }
+    return round2(unitOut * retQty);
+  }
+
+  /* --------------------------------------------------------------------------
+     Schritt 5, 7, 8: Zeilenbezogene Prüfungen (nur für aktuelle Listen, ohne Gutschriften)
+     -------------------------------------------------------------------------- */
+  for (const row of mainShipments) {
+    const base = {
+      liste: row.liste,
+      belegnr: row.BELEGNR,
+      auftragsnr: row.AUFTRAGSNR,
+      referenz: row.REFERENZ,
+      richtung: row.richtung,
+      land: row.land,
+      produkt: row.productLabel
+    };
+
+    // R10 – Rechnerische Integrität
+    if (Math.abs(row.NETTOBETRAG - row.costSum) > TOLERANCE) {
+      addFinding({
+        ...base, prio: 9, sev: "HINWEIS", rule: "R10",
+        soll: row.costSum, ist: row.NETTOBETRAG, diff: round2(row.NETTOBETRAG - row.costSum),
+        klartext: `NETTOBETRAG (${fmtEur(row.NETTOBETRAG)}) weicht von der Summe der Kostenspalten (${fmtEur(row.costSum)}) ab.`
+      });
+    }
+
+    // R12 – Negative Beträge
+    if (row.hasNegative) {
+      addFinding({
+        ...base, prio: 9, sev: "HINWEIS", rule: "R12",
+        ist: row.NETTOBETRAG,
+        klartext: "Zeile enthält negative Beträge (mögliche Gutschrift / Storno)."
+      });
+    }
+
+    // R60 – Gewichtslogik
+    if (row.GEWICHT_FPFL < row.GEWICHT_WIRK) {
+      addFinding({
+        ...base, prio: 9, sev: "HINWEIS", rule: "R60",
+        klartext: `Frachtpflichtiges Gewicht (${row.GEWICHT_FPFL} kg) kleiner als tatsächliches Gewicht (${row.GEWICHT_WIRK} kg).`
+      });
+    }
+
+    // R61 – Volumen / Stellplätze (Lademeter)
+    const isLademeter = (row.AUSLASTUNG !== null && row.AUSLASTUNG >= 9) || (Number.isFinite(row.ANZAHL) && row.ANZAHL >= 5);
+    if (isLademeter) {
+      const reasons = [];
+      if (row.AUSLASTUNG !== null && row.AUSLASTUNG >= 9) reasons.push(`AUSLASTUNG ${row.AUSLASTUNG.toFixed(3)} CBM ≥ 9 CBM`);
+      if (Number.isFinite(row.ANZAHL) && row.ANZAHL >= 5) reasons.push(`ANZAHL ${row.ANZAHL} ≥ 5 Stellplätze`);
+      addFinding({
+        ...base, prio: 9, sev: "HINWEIS", rule: "R61",
+        klartext: `Lademeter-Regel (${reasons.join(", ")}): kein fester Tarifsatz hinterlegt.`
+      });
+    }
+
+    // R63 – Frankatur / Richtung
+    const fk = row.FRANKATUR.toLowerCase();
+    if (row.richtung === "Ausgang" && !["ddu","frei haus","dap"].includes(fk)) {
+      addFinding({
+        ...base, prio: 9, sev: "HINWEIS", rule: "R63",
+        klartext: `Unerwartete Frankatur „${row.FRANKATUR || "(leer)"}“ für Ausgangssendung (erwartet: DDU, Frei Haus oder DAP).`
+      });
+    } else if (row.richtung === "Retoure" && !["unfrei","exw"].includes(fk)) {
+      addFinding({
+        ...base, prio: 9, sev: "HINWEIS", rule: "R63",
+        klartext: `Unerwartete Frankatur „${row.FRANKATUR || "(leer)"}“ für Retoure (erwartet: unfrei oder EXW).`
+      });
+    }
+
+    // R65 – Entfernung
+    if (!Number.isFinite(row.ENTFERNUNG) || row.ENTFERNUNG <= 0) {
+      addFinding({
+        ...base, prio: 9, sev: "HINWEIS", rule: "R65",
+        klartext: `ENTFERNUNG nicht numerisch oder ≤ 0 („${row.ENTFERNUNG_RAW}“).`
+      });
+    }
+
+    // R66 – Anzahl
+    const validAnzahl = Number.isFinite(row.ANZAHL) && row.ANZAHL >= 1 && Number.isInteger(row.ANZAHL);
+    if (!validAnzahl) {
+      addFinding({
+        ...base, prio: 9, sev: "HINWEIS", rule: "R66",
+        klartext: `ANZAHL nicht ganzzahlig oder < 1 („${row.ANZAHL_RAW}“).`
+      });
+    }
+
+    // R67 – Terminprodukt-Konsistenz
+    const hasTermCost = Math.abs(row.costs.TERMINPRODUKT) > TOLERANCE;
+    const hasProdName = row.PRODUKT !== "";
+    if (hasTermCost !== hasProdName) {
+      addFinding({
+        ...base, prio: 9, sev: "HINWEIS", rule: "R67",
+        klartext: hasTermCost
+          ? `TERMINPRODUKT (${fmtEur(row.costs.TERMINPRODUKT)}) berechnet, aber Spalte PRODUKT ist leer.`
+          : `PRODUKT „${row.PRODUKT}“ gesetzt, aber TERMINPRODUKT ist 0,00 €.`
+      });
+    }
+
+    // R69 – Leere Referenz
+    if (!row.REFERENZ) {
+      addFinding({
+        ...base, prio: 9, sev: "HINWEIS", rule: "R69",
+        klartext: "Fehlende REFERENZ (kein Dublettenabgleich über Referenz möglich)."
+      });
+    }
+
+    // R64 – Länderkürzel
+    const countryRates = getCountryRates(row.tariff, row.land);
+    if (!countryRates) {
+      addFinding({
+        ...base, prio: 9, sev: "HINWEIS", rule: "R64",
+        klartext: `Land „${row.land || "(leer)"}“ ohne Tarifspalte (Tarif „auf Anfrage“). Kein Frachtabgleich.`
+      });
+    } else if (validAnzahl) {
+      // Frachtabgleich (Retouren: R41/R50/R40; Ausgang: R30)
+      const sollInfo = computeSollFreight(row.productType, row.land, row.ANZAHL, row.GEWICHT_FPFL, row.tariff);
+
+      if (sollInfo && sollInfo.overWeight) {
+        addFinding({
+          ...base, prio: 9, sev: "HINWEIS", rule: row.richtung === "Retoure" ? "R40" : "R30",
+          ist: row.FRACHT,
+          klartext: `Gewicht je Colli (${sollInfo.wPerColli.toFixed(1)} kg) > 500 kg: außerhalb der Tarifstufen, kein Frachtabgleich.`
+        });
+      } else if (row.richtung === "Retoure") {
+        // PRIORITÄT 1: RETOUREN (Reihenfolge: R41 → R50 → R40, max. 1 Befund je Retoure)
+        let handled = false;
+
+        // 1. R41 – Quervergleich mit Ausgang
+        const match41 = findMatchingOutgoingR41(row);
+        if (match41) {
+          handled = true;
+          const soll41 = convertOutgoingFreightToReturnTariff(match41.out, row);
+          if (row.FRACHT > soll41 + TOLERANCE) {
+            addFinding({
+              ...base, prio: 1, sev: "FEHLER", rule: "R41",
+              soll: soll41, ist: row.FRACHT, diff: round2(row.FRACHT - soll41),
+              klartext: `Retoure teurer als ursprünglicher Ausgang (Beleg ${match41.out.BELEGNR}, ${match41.via}, Ausgangsfracht ${fmtEur(match41.out.FRACHT)}).`
+            });
+          }
+        }
+
+        // 2. R50 – EW nur für Solarthermie
+        if (!handled) {
+          const ewRate = countryRates.EW;
+          const ratesNoEW = getAllRateValues(countryRates, false);
+          const ratesWithEW = getAllRateValues(countryRates, true);
+
+          const isEwMultiple = isPositiveMultiple(row.FRACHT, ewRate, Math.max(1, row.ANZAHL));
+          const isEwOnlyMixed = !isEwMultiple && row.ANZAHL >= 2 &&
+            !canSumWithRepetition(row.FRACHT, ratesNoEW, row.ANZAHL) &&
+            canSumWithRepetition(row.FRACHT, ratesWithEW, row.ANZAHL);
+          const billedAsEW = isEwMultiple || isEwOnlyMixed;
+
+          if (billedAsEW) {
+            handled = true;
+            if (row.productType === "solar") {
+              // Fall d: Solarthermie → kein Befund
+            } else if (row.productType && sollInfo) {
+              if (row.FRACHT > sollInfo.soll + TOLERANCE) {
+                // Fall a: FEHLER
+                addFinding({
+                  ...base, prio: 1, sev: "FEHLER", rule: "R50",
+                  soll: sollInfo.soll, ist: row.FRACHT, diff: round2(row.FRACHT - sollInfo.soll),
+                  klartext: `Retoure als EW abgerechnet, korrekt wäre ${sollInfo.code} (${row.productLabel}, ${row.ANZAHL}×${fmtEur(sollInfo.unit)}).`
+                });
+              } else {
+                // Fall c: HINWEIS
+                addFinding({
+                  ...base, prio: 9, sev: "HINWEIS", rule: "R50",
+                  soll: sollInfo.soll, ist: row.FRACHT, diff: round2(row.FRACHT - sollInfo.soll),
+                  klartext: `Retoure als EW abgerechnet (falsche Tarifart ohne Mehrkosten gegenüber ${sollInfo.code}).`
+                });
+              }
+            } else {
+              // Fall b: Produkt nicht bestimmbar
+              const inhaltLow = row.INHALT.toLowerCase();
+              const isUmlagerung = inhaltLow.includes("umlagerung") || inhaltLow.includes("umfuhr") || inhaltLow.includes("ldm");
+              if ((row.AUSLASTUNG === null || row.AUSLASTUNG < 9) && !isUmlagerung) {
+                addFinding({
+                  ...base, prio: 1, sev: "WARNUNG", rule: "R50",
+                  soll: null, ist: row.FRACHT, diff: null,
+                  klartext: `Retoure als EW abgerechnet (${fmtEur(row.FRACHT)}), Produkt nicht bestimmbar (INHALT: „${row.INHALT || "(leer)"}“).`
+                });
+              }
+            }
+          }
+        }
+
+        // 3. R40 – Retoure = Ausgangstarif
+        if (!handled && !isLademeter) {
+          if (!row.productType || !sollInfo) {
+            addFinding({
+              ...base, prio: 9, sev: "HINWEIS", rule: "R40",
+              ist: row.FRACHT,
+              klartext: `Retoure: Produkt nicht bestimmbar (INHALT: „${row.INHALT || "(leer)"}“), kein EW-Satz.`
+            });
+          } else if (row.FRACHT > sollInfo.soll + TOLERANCE) {
+            // Sonderfall Grill ≤ 60 kg zum KP-Satz statt HP → HINWEIS „akzeptierte Abweichung“
+            if (sollInfo.grillSmall && eqAmt(row.FRACHT, row.ANZAHL * sollInfo.kpUnit)) {
+              addFinding({
+                ...base, prio: 9, sev: "HINWEIS", rule: "R40",
+                soll: sollInfo.soll, ist: row.FRACHT, diff: round2(row.FRACHT - sollInfo.soll),
+                klartext: `Akzeptierte Abweichung: Grill-Retoure ≤ 60 kg zum KP-Satz (${fmtEur(sollInfo.kpUnit)}) statt HP (${fmtEur(sollInfo.unit)}) abgerechnet.`
+              });
+            } else {
+              // Mischsendung prüfen (6.5, EW nur bei Solarthermie)
+              const allowedRates = getAllRateValues(countryRates, row.productType === "solar");
+              const isMixedOk = row.ANZAHL >= 2 && canSumWithRepetition(row.FRACHT, allowedRates, row.ANZAHL);
+              if (!isMixedOk) {
+                const billedCode = identifyBilledRateCode(row.FRACHT, row.ANZAHL, countryRates, row.land);
+                const detail = billedCode
+                  ? `als ${billedCode} abgerechnet, korrekt wäre ${sollInfo.code}`
+                  : `Fracht weicht vom vereinbarten Satz ${sollInfo.code} (${fmtEur(sollInfo.unit)}) ab`;
+                addFinding({
+                  ...base, prio: 1, sev: "FEHLER", rule: "R40",
+                  soll: sollInfo.soll, ist: row.FRACHT, diff: round2(row.FRACHT - sollInfo.soll),
+                  klartext: `Retoure falsch tarifiert: ${detail}.`
+                });
+              }
+            }
+          }
+        }
+      } else {
+        // AUSGANG: R30 (nur HINWEIS)
+        if (!isLademeter && row.productType && sollInfo && row.FRACHT > sollInfo.soll + TOLERANCE) {
+          const isGrillKpOk = sollInfo.grillSmall && eqAmt(row.FRACHT, row.ANZAHL * sollInfo.kpUnit);
+          const allowedRates = getAllRateValues(countryRates, row.productType === "solar");
+          const isMixedOk = row.ANZAHL >= 2 && canSumWithRepetition(row.FRACHT, allowedRates, row.ANZAHL);
+          if (!isGrillKpOk && !isMixedOk) {
+            addFinding({
+              ...base, prio: 9, sev: "HINWEIS", rule: "R30",
+              soll: sollInfo.soll, ist: row.FRACHT, diff: round2(row.FRACHT - sollInfo.soll),
+              klartext: `Ausgangsfracht (${fmtEur(row.FRACHT)}) über Soll-Fracht ${sollInfo.code} (${fmtEur(sollInfo.soll)}).`
+            });
+          }
+        }
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       Schritt 7: Konditionsprüfung (Priorität 3: R20, R21, R22, R23, R62)
+       ------------------------------------------------------------------------ */
+    const isNat = row.land === "D";
+    const is2027 = row.tariffKey === "t2027";
+    const isSolar = row.productType === "solar";
+
+    for (let c = COST_COL_START; c <= COST_COL_END; c++) {
+      const colName = EXPECTED_COLUMNS[c];
+      const val = row.costs[colName];
+      if (Math.abs(val) <= TOLERANCE) continue;
+
+      // 8.1 Immer akzeptiert: FRACHT, DIESELZUSCHLAG (R22)
+      if (colName === "FRACHT" || colName === "DIESELZUSCHLAG") continue;
+
+      // R62: MAUT
+      if (colName === "MAUT") {
+        if (isNat) {
+          addFinding({
+            ...base, prio: 3, sev: "FEHLER", rule: "R62",
+            soll: 0, ist: val, diff: round2(val),
+            klartext: `Maut national (${fmtEur(val)}) berechnet – bei D-Sendungen im Tarif inkludiert (Doppelberechnung).`
+          });
+        }
+        continue;
+      }
+
+      // 8.1 INSELZUSCHLAG
+      if (colName === "INSELZUSCHLAG") {
+        if (isNat && isPositiveMultiple(val, row.tariff.insel, 20)) continue;
+        addFinding({
+          ...base, prio: 3, sev: "WARNUNG", rule: "R20",
+          soll: null, ist: val, diff: round2(val),
+          klartext: `INSELZUSCHLAG (${fmtEur(val)}) entspricht nicht dem hinterlegten Satz (${fmtEur(row.tariff.insel)} je Palette national).`
+        });
+        continue;
+      }
+
+      // Solarthermie-Ausnahme (8.2 & 8.3: in jeder Kostenspalte)
+      if (isSolar && canSumWithRepetition(val, row.tariff.solarExtras, 20)) {
+        continue;
+      }
+
+      // R21: AVISGEBÜHR
+      if (colName === "AVISGEBÜHR") {
+        if (!is2027) {
+          if (isPositiveMultiple(val, 3.95, 20)) continue;
+          addFinding({
+            ...base, prio: 3, sev: "WARNUNG", rule: "R21",
+            soll: null, ist: val, diff: round2(val),
+            klartext: `AVISGEBÜHR (${fmtEur(val)}) ist kein ganzzahliges Vielfaches von 3,95 €.`
+          });
+        } else {
+          const avisRates = isNat ? [3.95, 4.50, 35.00] : [3.95, 4.50, 35.00, 10.00];
+          if (canSumWithRepetition(val, avisRates, 10)) continue;
+          addFinding({
+            ...base, prio: 3, sev: "WARNUNG", rule: "R21",
+            soll: null, ist: val, diff: round2(val),
+            klartext: `AVISGEBÜHR (${fmtEur(val)}) entspricht keiner gültigen Kombination aus ${avisRates.map(fmtEur).join(" / ")}.`
+          });
+        }
+        continue;
+      }
+
+      // R23: ADMINISTRATION & TRG-Ausgleich
+      if (colName === "ADMINISTRATION") {
+        const trgActive = row.refDateISO >= TRG_START_DATE;
+        if (trgActive && eqAmt(val, 4.00)) {
+          addFinding({
+            ...base, prio: 3, sev: "WARNUNG", rule: "R23",
+            soll: 2.00, ist: val, diff: 2.00,
+            klartext: "ADMINISTRATION = 4,00 € statt 2,00 €: Hinweis auf doppelten TRG-Ausgleich."
+          });
+          continue;
+        }
+        let rest = val;
+        if (trgActive && val >= 2.00 - TOLERANCE) {
+          rest = round2(val - 2.00);
+        }
+        if (Math.abs(rest) <= TOLERANCE) continue;
+
+        if (!is2027) {
+          addFinding({
+            ...base, prio: 3, sev: "WARNUNG", rule: "R23",
+            soll: trgActive ? 2.00 : 0, ist: val, diff: round2(rest),
+            klartext: `ADMINISTRATION enthält über den TRG-Ausgleich hinaus ${fmtEur(rest)} (nicht hinterlegt bis 31.01.2027).`
+          });
+        } else {
+          const allowedAdmin = [7.50]; // Adressberichtigung
+          if (!isNat) {
+            allowedAdmin.push(25.00, 45.00, 55.00);
+            const zollEust = (row.costs.ZOLL || 0) + (row.costs.EUST || 0);
+            if (zollEust > 0) allowedAdmin.push(round2(zollEust * 0.035));
+            if (row.land === "GB" || row.land === "IRL" || row.land === "IE") {
+              const bcs = row.GEWICHT_WIRK <= 2500
+                ? round2(15.00 + 3.00 * Math.ceil(Math.max(0, row.GEWICHT_WIRK) / 100))
+                : 110.00;
+              allowedAdmin.push(bcs);
+            }
+            if (row.land === "RO") allowedAdmin.push(5.00);
+            if (row.land === "PL") allowedAdmin.push(14.50);
+          }
+          if (!canSubsetSumOnce(rest, allowedAdmin)) {
+            addFinding({
+              ...base, prio: 3, sev: "WARNUNG", rule: "R23",
+              soll: trgActive ? 2.00 : 0, ist: val, diff: round2(rest),
+              klartext: `ADMINISTRATION (${fmtEur(val)}, Rest nach TRG: ${fmtEur(rest)}) entspricht keiner hinterlegten Zoll-/Verwaltungsgebühr.`
+            });
+          }
+        }
+        continue;
+      }
+
+      // Übrige Spalten (R20)
+      if (!is2027) {
+        // 8.2 Bis 31.01.2027: jede andere Kostenspalte ≠ 0 → WARNUNG
+        addFinding({
+          ...base, prio: 3, sev: "WARNUNG", rule: "R20",
+          soll: 0, ist: val, diff: round2(val),
+          klartext: `Nicht hinterlegte Kondition in Spalte ${colName}: ${fmtEur(val)} (Tarif bis 31.01.2027).`
+        });
+      } else {
+        // 8.3 Ab 01.02.2027
+        if (colName === "TERMINPRODUKT") {
+          const allowedTerm = [20.00, 45.00, 55.00, 80.00, 90.00];
+          if (isNat && allowedTerm.some(x => eqAmt(val, x))) continue;
+          addFinding({
+            ...base, prio: 3, sev: "WARNUNG", rule: "R20",
+            soll: null, ist: val, diff: round2(val),
+            klartext: `TERMINPRODUKT (${fmtEur(val)}) entspricht keinem hinterlegten Satz (20 / 45 / 55 / 80 / 90 € national).`
+          });
+        } else if (colName === "GEFAHRGUTZUSCHLAG") {
+          if (!isNat) {
+            addFinding({
+              ...base, prio: 9, sev: "HINWEIS", rule: "R20",
+              ist: val,
+              klartext: `GEFAHRGUTZUSCHLAG international (${fmtEur(val)}): laut Tarif „auf Anfrage“.`
+            });
+          } else {
+            const sollGg = row.GEWICHT_WIRK <= 300 ? 17.50 : (row.GEWICHT_WIRK <= 1000 ? 22.50 : 35.00);
+            if (!eqAmt(val, sollGg)) {
+              addFinding({
+                ...base, prio: 3, sev: "WARNUNG", rule: "R20",
+                soll: sollGg, ist: val, diff: round2(val - sollGg),
+                klartext: `GEFAHRGUTZUSCHLAG (${fmtEur(val)}) weicht vom Soll-Satz (${fmtEur(sollGg)} bei ${row.GEWICHT_WIRK} kg) ab.`
+              });
+            }
+          }
+        } else if (colName === "2.ZUSTELLUNG" || colName === "VERG.ANFAHRT") {
+          if (!isNat || row.GEWICHT_WIRK > 1000) {
+            addFinding({
+              ...base, prio: 9, sev: "HINWEIS", rule: "R20",
+              ist: val,
+              klartext: `${colName} (${fmtEur(val)}): international bzw. > 1.000 kg laut Tarif „nach Absprache“.`
+            });
+          } else {
+            const soll2 = row.GEWICHT_WIRK <= 100 ? 25.00
+              : (row.GEWICHT_WIRK <= 200 ? 40.00
+              : (row.GEWICHT_WIRK <= 500 ? 75.00 : 105.00));
+            if (!eqAmt(val, soll2)) {
+              addFinding({
+                ...base, prio: 3, sev: "WARNUNG", rule: "R20",
+                soll: soll2, ist: val, diff: round2(val - soll2),
+                klartext: `${colName} (${fmtEur(val)}) weicht vom Soll-Satz (${fmtEur(soll2)} bei ${row.GEWICHT_WIRK} kg) ab.`
+              });
+            }
+          }
+        } else if (colName === "SONDERLEISTUNG_HANDLING") {
+          const allowedHand = [7.50];
+          if (isNat) allowedHand.push(25.00);
+          else if (row.land === "GB") allowedHand.push(35.00);
+          if (!canSubsetSumOnce(val, allowedHand)) {
+            addFinding({
+              ...base, prio: 3, sev: "WARNUNG", rule: "R20",
+              soll: null, ist: val, diff: round2(val),
+              klartext: `SONDERLEISTUNG_HANDLING (${fmtEur(val)}) entspricht keiner hinterlegten Leistung (${allowedHand.map(fmtEur).join(" / ")}).`
+            });
+          }
+        } else if (colName === "ZOLL" || colName === "EUST" || colName === "WAEHRUNGSFLOATER") {
+          addFinding({
+            ...base, prio: 9, sev: "HINWEIS", rule: "R20",
+            ist: val,
+            klartext: `${colName} (${fmtEur(val)}): Position ohne festen Betrag im Tarif.`
+          });
+        } else {
+          // Alle übrigen Positionen inkl. ausgeschlossener / 0,00 €-Positionen
+          addFinding({
+            ...base, prio: 3, sev: "WARNUNG", rule: "R20",
+            soll: 0, ist: val, diff: round2(val),
+            klartext: `Nicht hinterlegte bzw. ausgeschlossene Kondition in Spalte ${colName}: ${fmtEur(val)}.`
+          });
+        }
+      }
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Schritt 6: Dublettenprüfung dateiübergreifend (Priorität 2: R11)
+     -------------------------------------------------------------------------- */
+  const byRef = new Map();
+  for (const r of allRows) {
+    if (!r.REFERENZ) continue;
+    if (!byRef.has(r.REFERENZ)) byRef.set(r.REFERENZ, []);
+    byRef.get(r.REFERENZ).push(r);
+  }
+
+  function formatRowListR11(rows) {
+    return rows.map(r => {
+      const tag = r.isCreditNote ? "Gutschrift" : r.richtung;
+      const src = r.isRef ? ` [Vergleichsliste: ${r.liste}]` : "";
+      return `Beleg ${r.BELEGNR} / Auftr. ${r.AUFTRAGSNR} (${tag}, Fracht ${fmtEur(r.FRACHT)}, Netto ${fmtEur(r.NETTOBETRAG)}${src})`;
+    }).join("; ");
+  }
+
+  const dupReportedAuftrags = new Set();
+
+  for (const [ref, rows] of byRef.entries()) {
+    // Mindestens eine Zeile muss aus den aktuellen Listen stammen
+    if (!rows.some(r => !r.isRef)) continue;
+
+    const invoices = rows.filter(r => !r.isCreditNote);
+    const credits = rows.filter(r => r.isCreditNote);
+
+    if (invoices.length === 0 && credits.length > 0) {
+      const c0 = credits[0];
+      addFinding({
+        prio: 9, sev: "HINWEIS", rule: "R11", liste: c0.liste,
+        belegnr: c0.BELEGNR, auftragsnr: c0.AUFTRAGSNR, referenz: ref,
+        richtung: "Gutschrift", land: c0.land, produkt: c0.productLabel,
+        ist: c0.NETTOBETRAG,
+        klartext: `Gutschrift ohne zugehörige Rechnung in den vorliegenden Listen: ${formatRowListR11(credits)}.`
+      });
+      continue;
+    }
+
+    if (invoices.length > 1 || credits.length > 0) {
+      const sumInv = round2(invoices.reduce((s, r) => s + r.NETTOBETRAG, 0));
+      const sumCred = round2(credits.reduce((s, r) => s + Math.abs(r.NETTOBETRAG), 0));
+      const maxInv = round2(Math.max(...invoices.map(r => r.NETTOBETRAG)));
+      const saldo = round2(sumInv - sumCred);
+      const firstMain = rows.find(r => !r.isRef) || rows[0];
+
+      if (credits.length > 0 && saldo <= maxInv + TOLERANCE) {
+        addFinding({
+          prio: 9, sev: "HINWEIS", rule: "R11", liste: firstMain.liste,
+          belegnr: firstMain.BELEGNR, auftragsnr: firstMain.AUFTRAGSNR, referenz: ref,
+          richtung: firstMain.richtung, land: firstMain.land, produkt: firstMain.productLabel,
+          soll: maxInv, ist: saldo, diff: round2(saldo - maxInv),
+          klartext: `Referenz gutgeschrieben bzw. neu berechnet (Saldo ${fmtEur(saldo)} ≤ max. Rechnung ${fmtEur(maxInv)}): ${formatRowListR11(rows)}.`
+        });
+      } else if (saldo > maxInv + TOLERANCE) {
+        const diff = round2(saldo - maxInv);
+        rows.forEach(r => { if (r.AUFTRAGSNR) dupReportedAuftrags.add(r.AUFTRAGSNR); });
+        addFinding({
+          prio: 2, sev: "FEHLER", rule: "R11", liste: firstMain.liste,
+          belegnr: firstMain.BELEGNR, auftragsnr: firstMain.AUFTRAGSNR, referenz: ref,
+          richtung: firstMain.richtung, land: firstMain.land, produkt: firstMain.productLabel,
+          soll: maxInv, ist: saldo, diff,
+          klartext: `Mögliche Doppelabrechnung (${invoices.length} Rechnungen${credits.length ? `, ${credits.length} Gutschriften` : ""}): ${formatRowListR11(rows)}.`
+        });
+      }
+    }
+  }
+
+  // R11 Zusatz: Dieselbe AUFTRAGSNR in mehreren Rechnungszeilen mit unterschiedlicher oder leerer REFERENZ
+  const byAuftrag = new Map();
+  for (const r of allRows) {
+    if (r.isCreditNote || !r.AUFTRAGSNR) continue;
+    if (!byAuftrag.has(r.AUFTRAGSNR)) byAuftrag.set(r.AUFTRAGSNR, []);
+    byAuftrag.get(r.AUFTRAGSNR).push(r);
+  }
+  for (const [auftr, rows] of byAuftrag.entries()) {
+    if (rows.length <= 1) continue;
+    if (!rows.some(r => !r.isRef)) continue;
+    if (dupReportedAuftrags.has(auftr)) continue;
+    const distinctRefs = new Set(rows.map(r => r.REFERENZ));
+    // Nur melden, wenn unterschiedliche oder leere REFERENZ (gleiche nicht-leere wurde schon oben geprüft)
+    if (distinctRefs.size > 1 || distinctRefs.has("")) {
+      const sumInv = round2(rows.reduce((s, r) => s + r.NETTOBETRAG, 0));
+      const maxInv = round2(Math.max(...rows.map(r => r.NETTOBETRAG)));
+      const diff = round2(sumInv - maxInv);
+      const firstMain = rows.find(r => !r.isRef) || rows[0];
+      addFinding({
+        prio: 2, sev: "FEHLER", rule: "R11", liste: firstMain.liste,
+        belegnr: firstMain.BELEGNR, auftragsnr: auftr, referenz: firstMain.REFERENZ,
+        richtung: firstMain.richtung, land: firstMain.land, produkt: firstMain.productLabel,
+        soll: maxInv, ist: sumInv, diff,
+        klartext: `Mehrfache AUFTRAGSNR (${auftr}) mit unterschiedlicher/leerer REFERENZ: ${formatRowListR11(rows)}.`
+      });
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     Sortierung & Aggregation (Abschnitt 10)
+     -------------------------------------------------------------------------- */
+  const sevOrder = { FEHLER: 0, WARNUNG: 1, HINWEIS: 2 };
+  const befunde = findings.filter(f => f.sev === "FEHLER" || f.sev === "WARNUNG");
+  const hinweise = findings.filter(f => f.sev === "HINWEIS");
+
+  const sortFn = (a, b) => {
+    if (a.prio !== b.prio) return a.prio - b.prio;
+    if (sevOrder[a.sev] !== sevOrder[b.sev]) return sevOrder[a.sev] - sevOrder[b.sev];
+    return (b.diff || 0) - (a.diff || 0);
+  };
+  befunde.sort(sortFn);
+  hinweise.sort(sortFn);
+
+  // Kennzahlen berechnen
+  const sumRetouren = round2(befunde
+    .filter(f => f.prio === 1 && (f.diff || 0) > 0)
+    .reduce((s, f) => s + f.diff, 0));
+  const sumDubletten = round2(befunde
+    .filter(f => f.prio === 2 && (f.diff || 0) > 0)
+    .reduce((s, f) => s + f.diff, 0));
+  const sumKonditionen = round2(befunde
+    .filter(f => f.prio === 3 && (f.diff || 0) > 0)
+    .reduce((s, f) => s + f.diff, 0));
+
+  // Häufungen (> 5 % der Sendungen pro Regel)
+  const clusterWarnings = [];
+  if (mainShipments.length > 0) {
+    const byRule = new Map();
+    for (const f of befunde) {
+      if (!byRule.has(f.rule)) byRule.set(f.rule, { count: 0, sum: 0 });
+      const e = byRule.get(f.rule);
+      e.count++;
+      if ((f.diff || 0) > 0) e.sum = round2(e.sum + f.diff);
+    }
+    for (const [rule, info] of byRule.entries()) {
+      const pct = (info.count / mainShipments.length) * 100;
+      if (pct > 5 && info.count >= 3) {
+        clusterWarnings.push({ rule, count: info.count, pct: round2(pct), sum: info.sum });
+      }
+    }
+  }
+
+  const countByPrio = (p, sev) => befunde.filter(f => f.prio === p && (!sev || f.sev === sev)).length;
+
+  return {
+    runDate: new Date().toISOString().slice(0, 10),
+    logicVersion: LOGIC_VERSION,
+    processedMainFiles,
+    refFileCount: refFileObjs.length,
+    totalRawDataLines,
+    shipmentCount: mainShipments.length,
+    creditNoteCount: mainCreditNotes.length,
+    befunde,
+    hinweise,
+    summary: {
+      prio0Fehler: countByPrio(0, "FEHLER"),
+      prio0Warn: countByPrio(0, "WARNUNG"),
+      prio1Fehler: countByPrio(1, "FEHLER"),
+      prio1Warn: countByPrio(1, "WARNUNG"),
+      prio2Fehler: countByPrio(2, "FEHLER"),
+      prio3Fehler: countByPrio(3, "FEHLER"),
+      prio3Warn: countByPrio(3, "WARNUNG"),
+      totalFehler: befunde.filter(f => f.sev === "FEHLER").length,
+      totalWarnung: befunde.filter(f => f.sev === "WARNUNG").length,
+      totalHinweis: hinweise.length,
+      sumRetouren,
+      sumDubletten,
+      sumKonditionen,
+      sumSicherUeberzahlung: round2(sumRetouren + sumKonditionen),
+      clusterWarnings
+    }
+  };
+}
+
+/* ============================================================================
+   5. AUTARKER EXCEL-GENERATOR (.XLSX / OOXML, 0 EXTERNE ABHÄNGIGKEITEN)
+   ============================================================================ */
+
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function makeZip(entries) {
+  const enc = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for (const e of entries) {
+    const nameBytes = enc.encode(e.name);
+    const dataBytes = typeof e.data === "string" ? enc.encode(e.data) : e.data;
+    const crc = crc32(dataBytes);
+    const len = dataBytes.length;
+
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const lhv = new DataView(lh.buffer);
+    lhv.setUint32(0, 0x04034b50, true);
+    lhv.setUint16(4, 20, true);
+    lhv.setUint16(6, 0x0800, true); // UTF-8
+    lhv.setUint16(8, 0, true);      // STORE
+    lhv.setUint16(10, 0, true);
+    lhv.setUint16(12, 0, true);
+    lhv.setUint32(14, crc, true);
+    lhv.setUint32(18, len, true);
+    lhv.setUint32(22, len, true);
+    lhv.setUint16(26, nameBytes.length, true);
+    lhv.setUint16(28, 0, true);
+    lh.set(nameBytes, 30);
+
+    localParts.push(lh, dataBytes);
+
+    const ch = new Uint8Array(46 + nameBytes.length);
+    const chv = new DataView(ch.buffer);
+    chv.setUint32(0, 0x02014b50, true);
+    chv.setUint16(4, 20, true);
+    chv.setUint16(6, 20, true);
+    chv.setUint16(8, 0x0800, true);
+    chv.setUint16(10, 0, true);
+    chv.setUint16(12, 0, true);
+    chv.setUint16(14, 0, true);
+    chv.setUint32(16, crc, true);
+    chv.setUint32(20, len, true);
+    chv.setUint32(24, len, true);
+    chv.setUint16(28, nameBytes.length, true);
+    chv.setUint16(30, 0, true);
+    chv.setUint16(32, 0, true);
+    chv.setUint16(34, 0, true);
+    chv.setUint16(36, 0, true);
+    chv.setUint32(38, 0, true);
+    chv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46);
+
+    centralParts.push(ch);
+    offset += lh.length + len;
+  }
+
+  const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], {
+    type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+  });
+}
+
+function xmlEsc(v) {
+  return String(v === null || v === undefined ? "" : v)
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function colLetter(idx) {
+  let s = "";
+  let n = idx + 1;
+  while (n > 0) {
+    const m = (n - 1) % 26;
+    s = String.fromCharCode(65 + m) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+}
+
+function buildCellXml(rowIdx, colIdx, val, styleIdx = 0, isNum = false) {
+  const ref = `${colLetter(colIdx)}${rowIdx}`;
+  if (val === null || val === undefined || val === "") {
+    return styleIdx ? `<c r="${ref}" s="${styleIdx}"/>` : "";
+  }
+  if (isNum && typeof val === "number" && Number.isFinite(val)) {
+    return `<c r="${ref}" s="${styleIdx}" t="n"><v>${val}</v></c>`;
+  }
+  return `<c r="${ref}" s="${styleIdx}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(val)}</t></is></c>`;
+}
+
+function buildWorksheetXml(rowsSpec, colWidths, options = {}) {
+  const colsXml = colWidths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join("");
+  const sheetViews = options.freezeRow
+    ? `<sheetViews><sheetView workbookViewId="0"><pane ySplit="${options.freezeRow}" topLeftCell="A${options.freezeRow + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`
+    : `<sheetViews><sheetView workbookViewId="0"/></sheetViews>`;
+
+  const rowsXml = rowsSpec.map((r, rIdx) => {
+    const excelRow = rIdx + 1;
+    const cells = r.cells.map((c, cIdx) => buildCellXml(excelRow, cIdx, c.v, c.s || 0, !!c.n)).join("");
+    const ht = r.ht ? ` ht="${r.ht}" customHeight="1"` : "";
+    return `<row r="${excelRow}"${ht}>${cells}</row>`;
+  }).join("");
+
+  const autoFilter = options.autoFilterRef ? `<autoFilter ref="${options.autoFilterRef}"/>` : "";
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  ${sheetViews}
+  <sheetFormatPr defaultRowHeight="16"/>
+  <cols>${colsXml}</cols>
+  <sheetData>${rowsXml}</sheetData>
+  ${autoFilter}
+</worksheet>`;
+}
+
+function buildStylesXml() {
+  // Style IDs:
+  // 0: Standard
+  // 1: Titel-Banner (Navy, weiß fett 13pt)
+  // 2: Tabellenkopf (Navy, weiß fett 10pt)
+  // 3: Abschnittsüberschrift (hellgrau-blau, fett)
+  // 4: Standard Währung (#,##0.00 €)
+  // 5: Standard Ganzzahl (#,##0)
+  // 6: FEHLER Text (hellrot)
+  // 7: FEHLER Währung (hellrot)
+  // 8: WARNUNG Text (hellgelb)
+  // 9: WARNUNG Währung (hellgelb)
+  // 10: HINWEIS Text (hellgrau)
+  // 11: HINWEIS Währung (hellgrau)
+  // 12: Fett Label
+  // 13: Fett Währung (Summe)
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <numFmts count="2">
+    <numFmt numFmtId="164" formatCode="#,##0.00 &quot;€&quot;"/>
+    <numFmt numFmtId="165" formatCode="#,##0"/>
+  </numFmts>
+  <fonts count="5">
+    <font><sz val="10"/><name val="Calibri"/><color rgb="FF1E293B"/></font>
+    <font><b/><sz val="13"/><name val="Calibri"/><color rgb="FFFFFFFF"/></font>
+    <font><b/><sz val="10"/><name val="Calibri"/><color rgb="FFFFFFFF"/></font>
+    <font><b/><sz val="10"/><name val="Calibri"/><color rgb="FF1B365D"/></font>
+    <font><b/><sz val="10"/><name val="Calibri"/><color rgb="FF991B1B"/></font>
+  </fonts>
+  <fills count="7">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF1B365D"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE8EEF5"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFEE2E2"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF8FAFC"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFD9E1EC"/></left>
+      <right style="thin"><color rgb="FFD9E1EC"/></right>
+      <top style="thin"><color rgb="FFD9E1EC"/></top>
+      <bottom style="thin"><color rgb="FFD9E1EC"/></bottom>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="14">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1"><alignment vertical="top" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="0" applyFont="1" applyFill="1"><alignment vertical="center"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1"><alignment vertical="center"/></xf>
+    <xf numFmtId="164" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1"><alignment horizontal="right" vertical="top"/></xf>
+    <xf numFmtId="165" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1"><alignment horizontal="right" vertical="top"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="4" borderId="1" applyFill="1" applyBorder="1"><alignment vertical="top" wrapText="1"/></xf>
+    <xf numFmtId="164" fontId="4" fillId="4" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="right" vertical="top"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="5" borderId="1" applyFill="1" applyBorder="1"><alignment vertical="top" wrapText="1"/></xf>
+    <xf numFmtId="164" fontId="0" fillId="5" borderId="1" applyNumberFormat="1" applyFill="1" applyBorder="1"><alignment horizontal="right" vertical="top"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="6" borderId="1" applyFill="1" applyBorder="1"><alignment vertical="top" wrapText="1"/></xf>
+    <xf numFmtId="164" fontId="0" fillId="6" borderId="1" applyNumberFormat="1" applyFill="1" applyBorder="1"><alignment horizontal="right" vertical="top"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="0" borderId="1" applyFont="1" applyBorder="1"><alignment vertical="top"/></xf>
+    <xf numFmtId="164" fontId="3" fillId="3" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"><alignment horizontal="right" vertical="top"/></xf>
+  </cellXfs>
+</styleSheet>`;
+}
+
+function prioLabel(p) {
+  if (p === 0) return "Struktur";
+  if (p === 1) return "1 – Retouren";
+  if (p === 2) return "2 – Dubletten";
+  if (p === 3) return "3 – Konditionen";
+  return "Hinweis";
+}
+
+function buildXlsxReport(result) {
+  const s = result.summary;
+
+  // 1. Blatt: Zusammenfassung
+  const sumRows = [
+    { ht: 26, cells: [{ v: "Emons Rechnungsprüfung – Zusammenfassung (Schindler + Hofmann, Kd.-Nr. 822992)", s: 1 }, { v: "", s: 1 }, { v: "", s: 1 }, { v: "", s: 1 }] },
+    { cells: [{ v: "Prüfdatum", s: 12 }, { v: result.runDate, s: 0 }, { v: "Stand Prüflogik", s: 12 }, { v: result.logicVersion, s: 0 }] },
+    { cells: [{ v: "Geprüfte Dateien", s: 12 }, { v: result.processedMainFiles.join(", "), s: 0 }, { v: "Vergleichslisten (R11/R41)", s: 12 }, { v: result.refFileCount, s: 5, n: true }] },
+    { cells: [{ v: "Geprüfte Sendungen (ohne Gutschriften)", s: 12 }, { v: result.shipmentCount, s: 5, n: true }, { v: "Erkannte Gutschriften (239…)", s: 12 }, { v: result.creditNoteCount, s: 5, n: true }] },
+    { cells: [] },
+    { ht: 20, cells: [{ v: "Befunde nach Priorität und Schweregrad", s: 3 }, { v: "FEHLER", s: 3 }, { v: "WARNUNG", s: 3 }, { v: "Relevanter Betrag", s: 3 }] },
+    { cells: [{ v: "Strukturfehler (R01–R04)", s: 0 }, { v: s.prio0Fehler, s: 5, n: true }, { v: s.prio0Warn, s: 5, n: true }, { v: "", s: 0 }] },
+    { cells: [{ v: "Priorität 1 – Falsch tarifierte Retouren (R40, R41, R50)", s: 0 }, { v: s.prio1Fehler, s: 5, n: true }, { v: s.prio1Warn, s: 5, n: true }, { v: s.sumRetouren, s: 4, n: true }] },
+    { cells: [{ v: "Priorität 2 – Dubletten (R11, mögliche Überzahlung)", s: 0 }, { v: s.prio2Fehler, s: 5, n: true }, { v: 0, s: 5, n: true }, { v: s.sumDubletten, s: 4, n: true }] },
+    { cells: [{ v: "Priorität 3 – Nicht hinterlegte Konditionen / Maut (R20–R23, R62)", s: 0 }, { v: s.prio3Fehler, s: 5, n: true }, { v: s.prio3Warn, s: 5, n: true }, { v: s.sumKonditionen, s: 4, n: true }] },
+    { cells: [{ v: "Gesamt meldepflichtige Befunde (Blatt „Befunde“)", s: 12 }, { v: s.totalFehler, s: 5, n: true }, { v: s.totalWarnung, s: 5, n: true }, { v: "", s: 0 }] },
+    { cells: [{ v: "Hinweise (Blatt „Hinweise“, nicht meldepflichtig)", s: 0 }, { v: s.totalHinweis, s: 5, n: true }, { v: "", s: 0 }, { v: "", s: 0 }] },
+    { cells: [] },
+    { ht: 20, cells: [{ v: "Finanzielle Übersicht (netto)", s: 3 }, { v: "Betrag €", s: 3 }, { v: "Hinweis", s: 3 }, { v: "", s: 3 }] },
+    { cells: [{ v: "Überzahlung aus falsch tarifierten Retouren (R40, R41, R50)", s: 12 }, { v: s.sumRetouren, s: 13, n: true }, { v: "Σ positiver Differenzen (ohne akzeptierte Grill-Hinweise)", s: 0 }, { v: "", s: 0 }] },
+    { cells: [{ v: "Mögliche Überzahlung aus Dubletten (R11)", s: 12 }, { v: s.sumDubletten, s: 13, n: true }, { v: "Getrennt ausgewiesen – bitte gegen Buchhaltung abgleichen", s: 0 }, { v: "", s: 0 }] },
+    { cells: [{ v: "Summe nicht hinterlegter Konditionen / Maut (R20, R21, R23, R62)", s: 12 }, { v: s.sumKonditionen, s: 13, n: true }, { v: "Σ positiver Differenzen", s: 0 }, { v: "", s: 0 }] }
+  ];
+
+  if (s.clusterWarnings.length > 0) {
+    sumRows.push({ cells: [] });
+    sumRows.push({ ht: 20, cells: [{ v: "Häufungen (> 5 % der Sendungen)", s: 3 }, { v: "Anzahl", s: 3 }, { v: "Anteil %", s: 3 }, { v: "Summe €", s: 3 }] });
+    for (const cw of s.clusterWarnings) {
+      sumRows.push({
+        cells: [
+          { v: `Regel ${cw.rule}: Muster prüfen (neue Gebühr / Preisänderung?)`, s: 8 },
+          { v: cw.count, s: 8, n: true },
+          { v: `${cw.pct.toFixed(1)} %`, s: 8 },
+          { v: cw.sum, s: 9, n: true }
+        ]
+      });
+    }
+  }
+
+  sumRows.push({ cells: [] });
+  sumRows.push({ ht: 20, cells: [{ v: "Kernbefunde (Top 10 nach Differenz)", s: 3 }, { v: "Regel / Grad", s: 3 }, { v: "Diff €", s: 3 }, { v: "Klartext", s: 3 }] });
+  const topFindings = [...result.befunde].sort((a, b) => (b.diff || 0) - (a.diff || 0)).slice(0, 10);
+  if (topFindings.length === 0) {
+    sumRows.push({ cells: [{ v: "Keine meldepflichtigen Befunde festgestellt.", s: 0 }, { v: "", s: 0 }, { v: "", s: 0 }, { v: "", s: 0 }] });
+  } else {
+    for (const f of topFindings) {
+      sumRows.push({
+        cells: [
+          { v: `${f.belegnr || f.liste} / ${f.referenz || f.auftragsnr}`, s: 0 },
+          { v: `${f.rule} (${f.sev})`, s: 0 },
+          { v: f.diff, s: 4, n: f.diff !== null },
+          { v: f.klartext, s: 0 }
+        ]
+      });
+    }
+  }
+
+  // 2. & 3. Blatt: Befunde & Hinweise
+  const headerCols = ["Priorität","Schweregrad","Regel","Liste","BELEGNR","AUFTRAGSNR","REFERENZ","Richtung","Land","Produkt","Soll €","Ist €","Diff €","Klartext"];
+  const colWidths = [16, 13, 8, 28, 14, 14, 18, 11, 7, 15, 11, 11, 11, 58];
+
+  function buildFindingSheetRows(list) {
+    const out = [{ ht: 22, cells: headerCols.map(h => ({ v: h, s: 2 })) }];
+    for (const f of list) {
+      const txtStyle = f.sev === "FEHLER" ? 6 : (f.sev === "WARNUNG" ? 8 : 10);
+      const numStyle = f.sev === "FEHLER" ? 7 : (f.sev === "WARNUNG" ? 9 : 11);
+      out.push({
+        cells: [
+          { v: prioLabel(f.prio), s: txtStyle },
+          { v: f.sev, s: txtStyle },
+          { v: f.rule, s: txtStyle },
+          { v: f.liste, s: txtStyle },
+          { v: f.belegnr, s: txtStyle },
+          { v: f.auftragsnr, s: txtStyle },
+          { v: f.referenz, s: txtStyle },
+          { v: f.richtung, s: txtStyle },
+          { v: f.land, s: txtStyle },
+          { v: f.produkt, s: txtStyle },
+          { v: f.soll, s: numStyle, n: f.soll !== null },
+          { v: f.ist, s: numStyle, n: f.ist !== null },
+          { v: f.diff, s: numStyle, n: f.diff !== null },
+          { v: f.klartext, s: txtStyle }
+        ]
+      });
+    }
+    return out;
+  }
+
+  const sheet1Xml = buildWorksheetXml(sumRows, [54, 18, 26, 48]);
+  const sheet2Rows = buildFindingSheetRows(result.befunde);
+  const sheet2Xml = buildWorksheetXml(sheet2Rows, colWidths, {
+    freezeRow: 1,
+    autoFilterRef: `A1:N${Math.max(1, sheet2Rows.length)}`
+  });
+  const sheet3Rows = buildFindingSheetRows(result.hinweise);
+  const sheet3Xml = buildWorksheetXml(sheet3Rows, colWidths, {
+    freezeRow: 1,
+    autoFilterRef: `A1:N${Math.max(1, sheet3Rows.length)}`
+  });
+
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+</Types>`;
+
+  const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+  const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="Zusammenfassung" sheetId="1" r:id="rId1"/>
+    <sheet name="Befunde" sheetId="2" r:id="rId2"/>
+    <sheet name="Hinweise" sheetId="3" r:id="rId3"/>
+  </sheets>
+</workbook>`;
+
+  const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>
+  <Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/>
+  <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+  return makeZip([
+    { name: "[Content_Types].xml", data: contentTypes },
+    { name: "_rels/.rels", data: rootRels },
+    { name: "xl/workbook.xml", data: workbookXml },
+    { name: "xl/_rels/workbook.xml.rels", data: wbRels },
+    { name: "xl/styles.xml", data: buildStylesXml() },
+    { name: "xl/worksheets/sheet1.xml", data: sheet1Xml },
+    { name: "xl/worksheets/sheet2.xml", data: sheet2Xml },
+    { name: "xl/worksheets/sheet3.xml", data: sheet3Xml }
+  ]);
+}
+
+/* ============================================================================
+   6. BENUTZEROBERFLÄCHE & INTERAKTION
+   ============================================================================ */
+
+const state = {
+  mainFiles: [],
+  refFiles: [],
+  lastResult: null,
+  lastBlob: null
+};
+
+const el = id => document.getElementById(id);
+
+async function readCsvFileISO(file) {
+  const buf = await file.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  let text;
+  if (bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf) {
+    text = new TextDecoder("utf-8").decode(bytes.subarray(3));
+  } else {
+    text = new TextDecoder("iso-8859-1").decode(buf);
+  }
+  return { name: file.name, size: file.size, text };
+}
+
+function renderFileLists() {
+  const renderList = (arr, container, isRef) => {
+    container.innerHTML = "";
+    arr.forEach((f, idx) => {
+      const chip = document.createElement("span");
+      chip.className = "file-chip" + (isRef ? " ref" : "");
+      chip.innerHTML = `<span>${xmlEsc(f.name)}</span>`;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "×";
+      btn.title = "Entfernen";
+      btn.onclick = () => {
+        arr.splice(idx, 1);
+        renderFileLists();
+      };
+      chip.appendChild(btn);
+      container.appendChild(chip);
+    });
+  };
+  renderList(state.mainFiles, el("listMain"), false);
+  renderList(state.refFiles, el("listRef"), true);
+  el("btnRun").disabled = state.mainFiles.length === 0;
+}
+
+function setupDropzone(dzEl, inputEl, targetArr) {
+  const handleFiles = async files => {
+    for (const file of files) {
+      const obj = await readCsvFileISO(file);
+      targetArr.push(obj);
+    }
+    renderFileLists();
+  };
+  inputEl.addEventListener("change", e => {
+    if (e.target.files.length) handleFiles(e.target.files);
+    inputEl.value = "";
+  });
+  dzEl.addEventListener("dragover", e => { e.preventDefault(); dzEl.classList.add("dragover"); });
+  dzEl.addEventListener("dragleave", () => dzEl.classList.remove("dragover"));
+  dzEl.addEventListener("drop", e => {
+    e.preventDefault();
+    dzEl.classList.remove("dragover");
+    if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+  });
+}
+
+setupDropzone(el("dzMain"), el("fileMain"), state.mainFiles);
+setupDropzone(el("dzRef"), el("fileRef"), state.refFiles);
+
+function triggerDownload() {
+  if (!state.lastBlob || !state.lastResult) return;
+  const url = URL.createObjectURL(state.lastBlob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Emons_Pruefbericht_${state.lastResult.runDate}.xlsx`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function renderFindingsTable(tbody, list) {
+  tbody.innerHTML = "";
+  if (list.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="14" style="text-align:center;color:var(--muted);padding:20px;">Keine Einträge für die aktuelle Auswahl.</td></tr>`;
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  for (const f of list) {
+    const tr = document.createElement("tr");
+    tr.className = `row-${f.sev}`;
+    tr.innerHTML = `
+      <td class="nowrap">${xmlEsc(prioLabel(f.prio))}</td>
+      <td class="nowrap"><span class="pill pill-${f.sev}">${f.sev}</span></td>
+      <td class="nowrap"><strong>${xmlEsc(f.rule)}</strong></td>
+      <td>${xmlEsc(f.liste)}</td>
+      <td class="nowrap">${xmlEsc(f.belegnr)}</td>
+      <td class="nowrap">${xmlEsc(f.auftragsnr)}</td>
+      <td class="nowrap">${xmlEsc(f.referenz)}</td>
+      <td class="nowrap">${xmlEsc(f.richtung)}</td>
+      <td class="nowrap">${xmlEsc(f.land)}</td>
+      <td class="nowrap">${xmlEsc(f.produkt)}</td>
+      <td class="num">${fmtNum(f.soll)}</td>
+      <td class="num">${fmtNum(f.ist)}</td>
+      <td class="num"><strong>${fmtNum(f.diff)}</strong></td>
+      <td>${xmlEsc(f.klartext)}</td>
+    `;
+    frag.appendChild(tr);
+  }
+  tbody.appendChild(frag);
+}
+
+function applyBefundeFilter() {
+  if (!state.lastResult) return;
+  const p = el("fltPrio").value;
+  const sev = el("fltSev").value;
+  const rule = el("fltRule").value;
+  const q = el("fltSearch").value.trim().toLowerCase();
+  const filtered = state.lastResult.befunde.filter(f => {
+    if (p !== "" && String(f.prio) !== p) return false;
+    if (sev && f.sev !== sev) return false;
+    if (rule && f.rule !== rule) return false;
+    if (q) {
+      const hay = `${f.belegnr} ${f.auftragsnr} ${f.referenz} ${f.liste} ${f.produkt} ${f.klartext}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  renderFindingsTable(el("tbodyBefunde"), filtered);
+}
+
+function applyHinweiseFilter() {
+  if (!state.lastResult) return;
+  const rule = el("fltHintRule").value;
+  const q = el("fltHintSearch").value.trim().toLowerCase();
+  const filtered = state.lastResult.hinweise.filter(f => {
+    if (rule && f.rule !== rule) return false;
+    if (q) {
+      const hay = `${f.belegnr} ${f.auftragsnr} ${f.referenz} ${f.liste} ${f.produkt} ${f.klartext}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  renderFindingsTable(el("tbodyHinweise"), filtered);
+}
+
+function populateRuleSelect(selectEl, list, defaultLabel) {
+  const rules = [...new Set(list.map(f => f.rule))].sort();
+  selectEl.innerHTML = `<option value="">${defaultLabel}</option>` +
+    rules.map(r => `<option value="${r}">${r}</option>`).join("");
+}
+
+function renderResults(res) {
+  const s = res.summary;
+  el("resultsArea").classList.remove("hidden");
+  el("btnDownload").classList.remove("hidden");
+
+  // Kurzfazit (analog Projektprompt: prägnant, max. 4-5 Sätze)
+  const fazitBox = el("fazitBox");
+  if (res.befunde.length === 0) {
+    fazitBox.innerHTML = `<strong>Kurzfazit:</strong> Es wurden <strong>${res.shipmentCount} Sendungen</strong> aus ${res.processedMainFiles.length} Liste(n) geprüft (${res.creditNoteCount} Gutschriften erkannt) – es wurden <strong>keine meldepflichtigen Befunde</strong> festgestellt (${s.totalHinweis} Hinweise im Reiter „Hinweise“).`;
+  } else {
+    const top = res.befunde[0];
+    const parts = [
+      `Geprüft wurden <strong>${res.shipmentCount} Sendungen</strong> aus ${res.processedMainFiles.length} Liste(n) (${res.creditNoteCount} Gutschriften).`,
+      `Gefunden wurden <strong>${res.befunde.length} meldepflichtige Befunde</strong> (${s.totalFehler} FEHLER, ${s.totalWarnung} WARNUNGEN; Prio 1 Retouren: ${s.prio1Fehler + s.prio1Warn}, Prio 2 Dubletten: ${s.prio2Fehler}, Prio 3 Konditionen: ${s.prio3Fehler + s.prio3Warn}) sowie ${s.totalHinweis} Hinweise.`,
+      `Überzahlung Retouren: <strong>${fmtEur(s.sumRetouren)}</strong> · Nicht hinterlegte Konditionen/Maut: <strong>${fmtEur(s.sumKonditionen)}</strong> · Mögliche Überzahlung aus Dubletten (getrennt): <strong>${fmtEur(s.sumDubletten)}</strong>.`,
+      `Wichtigster Befund: <strong>${top.rule}</strong> (${top.belegnr || top.liste}${top.diff !== null ? `, Diff ${fmtEur(top.diff)}` : ""}) – ${xmlEsc(top.klartext)}`
+    ];
+    fazitBox.innerHTML = `<strong>Kurzfazit:</strong> ` + parts.join(" ");
+  }
+
+  // Häufungswarnung (> 5%)
+  const cAlert = el("clusterAlert");
+  if (s.clusterWarnings.length > 0) {
+    cAlert.classList.remove("hidden");
+    cAlert.innerHTML = `<strong>⚠ Häufung erkannt (&gt; 5 % der Sendungen):</strong> ` +
+      s.clusterWarnings.map(c => `Regel <strong>${c.rule}</strong> betrifft ${c.count} Sendungen (${c.pct.toFixed(1)} %, Summe ${fmtEur(c.sum)})`).join(" · ") +
+      ` – Bitte prüfen, ob eine neue Gebühr oder Preisänderung vorliegt.`;
+  } else {
+    cAlert.classList.add("hidden");
+  }
+
+  // KPI-Karten
+  el("kpiGrid").innerHTML = `
+    <div class="kpi info">
+      <div class="kpi-label">Geprüfte Sendungen</div>
+      <div class="kpi-val">${res.shipmentCount.toLocaleString("de-DE")}</div>
+      <div class="kpi-sub">${res.processedMainFiles.length} Liste(n) · ${res.creditNoteCount} Gutschriften</div>
+    </div>
+    <div class="kpi ${s.sumRetouren > 0 ? "err" : "ok"}">
+      <div class="kpi-label">Überzahlung Retouren (Prio 1)</div>
+      <div class="kpi-val">${fmtEur(s.sumRetouren)}</div>
+      <div class="kpi-sub">${s.prio1Fehler} FEHLER · ${s.prio1Warn} WARNUNGEN</div>
+    </div>
+    <div class="kpi ${s.sumDubletten > 0 ? "warn" : "ok"}">
+      <div class="kpi-label">Mögliche Dubletten (Prio 2)</div>
+      <div class="kpi-val">${fmtEur(s.sumDubletten)}</div>
+      <div class="kpi-sub">${s.prio2Fehler} FEHLER (getrennt ausgewiesen)</div>
+    </div>
+    <div class="kpi ${s.sumKonditionen > 0 ? "warn" : "ok"}">
+      <div class="kpi-label">Konditionen / Maut (Prio 3)</div>
+      <div class="kpi-val">${fmtEur(s.sumKonditionen)}</div>
+      <div class="kpi-sub">${s.prio3Fehler} FEHLER · ${s.prio3Warn} WARNUNGEN</div>
+    </div>
+  `;
+
+  el("cntBefunde").textContent = res.befunde.length;
+  el("cntHinweise").textContent = res.hinweise.length;
+
+  populateRuleSelect(el("fltRule"), res.befunde, "Alle Regeln");
+  populateRuleSelect(el("fltHintRule"), res.hinweise, "Alle Hinweis-Regeln");
+  applyBefundeFilter();
+  applyHinweiseFilter();
+}
+
+function renderTariffOverview() {
+  const natRows = [
+    ["HP", "Grill bis 60 kg", TARIFFS.old.national.HP, TARIFFS.t2027.national.HP],
+    ["KP", "Kamin bis 270 kg", TARIFFS.old.national.KP_270, TARIFFS.t2027.national.KP_270],
+    ["KP", "Kamin 271–500 kg", TARIFFS.old.national.KP_500, TARIFFS.t2027.national.KP_500],
+    ["CL", "Pufferspeicher je 1000 L", TARIFFS.old.national.CL, TARIFFS.t2027.national.CL],
+    ["EW", "Solarthermie", TARIFFS.old.national.EW, TARIFFS.t2027.national.EW],
+    ["ST", "Platte / Einzelkarton", TARIFFS.old.national.ST, TARIFFS.t2027.national.ST],
+    ["—", "Inselzustellung (zzgl. Fracht)", TARIFFS.old.insel, TARIFFS.t2027.insel]
+  ];
+  el("tariffOverview").innerHTML = `
+    <div>
+      <h3 style="margin-top:0;color:var(--navy);font-size:0.95rem;">Nationale Tarifsätze (Deutschland)</h3>
+      <table>
+        <thead><tr><th>Kürzel</th><th>Position</th><th class="num">bis 31.01.2027</th><th class="num">ab 01.02.2027</th></tr></thead>
+        <tbody>
+          ${natRows.map(r => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td class="num">${fmtEur(r[2])}</td><td class="num">${fmtEur(r[3])}</td></tr>`).join("")}
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3 style="margin-top:0;color:var(--navy);font-size:0.95rem;">Aktive Prüfparameter</h3>
+      <table>
+        <tbody>
+          <tr><td><strong>Stichtag Tarif 2027</strong></td><td>01.02.2027 (maßgeblich: AUFTRAGSDATUM, sonst BELEGDATUM)</td></tr>
+          <tr><td><strong>TRG-Ausgleich (R23)</strong></td><td>2,00 € je Sendung ab 01.10.2026 in ADMINISTRATION</td></tr>
+          <tr><td><strong>Gutschriften (R11)</strong></td><td>BELEGNR beginnend mit <code>239…</code> (mit negativem Vorzeichen saldiert)</td></tr>
+          <tr><td><strong>Toleranz</strong></td><td>±0,01 € (Rundungsdifferenzen)</td></tr>
+          <tr><td><strong>Tarifländer International</strong></td><td>B, DK, F, GB, L, NL, I, A, PL, S, CH, E, CZ (13 Länder)</td></tr>
+          <tr><td><strong>Stand Prüflogik</strong></td><td>${LOGIC_VERSION}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+renderTariffOverview();
+
+el("btnRun").addEventListener("click", () => {
+  if (state.mainFiles.length === 0) return;
+  const res = runAudit(state.mainFiles, state.refFiles);
+  state.lastResult = res;
+  state.lastBlob = buildXlsxReport(res);
+  renderResults(res);
+  if (el("chkAutoDownload").checked) {
+    triggerDownload();
+  }
+});
+
+el("btnDownload").addEventListener("click", triggerDownload);
+
+el("btnReset").addEventListener("click", () => {
+  state.mainFiles.length = 0;
+  state.refFiles.length = 0;
+  state.lastResult = null;
+  state.lastBlob = null;
+  renderFileLists();
+  el("resultsArea").classList.add("hidden");
+  el("btnDownload").classList.add("hidden");
+});
+
+["fltPrio","fltSev","fltRule","fltSearch"].forEach(id => {
+  el(id).addEventListener("input", applyBefundeFilter);
+  el(id).addEventListener("change", applyBefundeFilter);
+});
+["fltHintRule","fltHintSearch"].forEach(id => {
+  el(id).addEventListener("input", applyHinweiseFilter);
+  el(id).addEventListener("change", applyHinweiseFilter);
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.dataset.tab;
+    ["befunde","hinweise","tarife"].forEach(t => {
+      el(`tab-${t}`).classList.toggle("hidden", t !== target);
+    });
+  });
+});
+
+// Export für automatisierte Tests (falls im Browser-Kontext abgefragt)
+window.__RENATE_ENGINE__ = { runAudit, buildXlsxReport, TARIFFS, EXPECTED_COLUMNS };
+</script>
+</body>
+</html>
